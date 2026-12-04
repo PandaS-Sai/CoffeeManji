@@ -1,3 +1,4 @@
+html
 <!doctype html>
 <html lang="en">
 <head>
@@ -25,18 +26,19 @@ setTimeout(function(){
   --r:16px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.4}
-body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-header{padding:calc(14px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(180deg,#2a1e15,var(--bg));position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.4;overflow-x:hidden}
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+header{padding:calc(12px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(180deg,#2a1e15,var(--bg));position:sticky;top:0;z-index:15;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
 header h1{margin:0;font-size:20px;letter-spacing:.3px}
 header h1 span{color:var(--accent)}
-header p{margin:2px 0 0;color:var(--mute);font-size:12px}
-main{max-width:760px;margin:0 auto;padding:12px 14px}
+header p{margin:2px 0 0;color:var(--mute);font-size:11.5px}
+.ai-hdr-btn{flex:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1209;border:0;font-weight:700;padding:8px 12px;border-radius:99px;font-size:12.5px;box-shadow:0 3px 12px rgba(224,164,88,.25)}
+main{max-width:780px;margin:0 auto;padding:12px 14px}
 .view{display:none}.view.on{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
 .card h2{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent)}
 label,.lbl{display:block;font-size:12px;color:var(--mute);margin:10px 0 4px}
-select,input[type=text],input[type=number],input[type=date],input[type=search],textarea{width:100%;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:16px;font-family:inherit}
+select,input[type=text],input[type=password],input[type=number],input[type=date],input[type=search],textarea{width:100%;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:16px;font-family:inherit}
 textarea{min-height:60px;resize:vertical}
 input[type=range]{width:100%;accent-color:var(--accent)}
 button{font-family:inherit;font-size:14px;border:0;border-radius:12px;padding:10px 14px;background:var(--card2);color:var(--text);border:1px solid var(--line);cursor:pointer}
@@ -50,7 +52,7 @@ a{color:var(--blue)}
 .row.n>*{flex:none}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
-.seg button{flex:1;background:transparent;border:0;padding:8px 6px;border-radius:9px;color:var(--mute)}
+.seg button{flex:1;background:transparent;border:0;padding:8px 6px;border-radius:9px;color:var(--mute);font-size:13px}
 .seg button.on{background:var(--accent);color:#1a1209;font-weight:700}
 .stepper{display:flex;gap:6px;align-items:center}
 .stepper button{width:44px;padding:10px 0;font-size:18px}
@@ -61,6 +63,7 @@ a{color:var(--blue)}
 .chip.warn{color:var(--warn);border-color:#6a5223}
 .chip.bad{color:var(--bad);border-color:#6a2c22}
 .chip.blue{color:var(--blue);border-color:#2a4a5c}
+.chip.reg{color:var(--accent);border-color:#614423;background:#261b12}
 .chip.tag{color:var(--text)}
 .chip.dim{opacity:.75;font-style:italic}
 .chip.hit{border-color:#355a38;color:var(--good)}
@@ -86,15 +89,15 @@ tr.done td{opacity:.45}
 .item h3{margin:0 0 2px;font-size:15px}
 .item .meta{color:var(--mute);font-size:12px}
 .item .acts{display:flex;flex-direction:column;gap:6px;min-width:84px}
-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(20,16,13,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:10}
-nav button{flex:1;background:transparent;border:0;color:var(--mute);padding:8px 0;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:8px}
-nav button i{font-style:normal;font-size:19px}
-nav button.on{color:var(--accent)}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(20,16,13,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding:5px 2px calc(5px + env(safe-area-inset-bottom));z-index:20}
+nav button{flex:1;min-width:0;background:transparent;border:0;color:var(--mute);padding:6px 1px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav button i{font-style:normal;font-size:17px;line-height:1.1}
+nav button.on{color:var(--accent);background:rgba(224,164,88,.08)}
 details{margin-bottom:12px}
 details.card{margin-bottom:12px}
 summary{cursor:pointer;color:var(--accent);font-size:13px;padding:6px 0}
 pre{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:11px;max-height:160px;overflow:auto;white-space:pre-wrap;word-break:break-all;color:var(--mute)}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line);padding:10px 16px;border-radius:99px;font-size:13px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--accent);color:var(--text);padding:10px 16px;border-radius:99px;font-size:13px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.6)}
 .toast.on{opacity:1}
 
 /* journal form */
@@ -144,7 +147,7 @@ pre{background:var(--bg2);border:1px solid var(--line);border-radius:12px;paddin
 .tip b{display:block;margin-bottom:2px}
 .tip .k{display:flex;align-items:center;gap:6px}
 .tip .k i{width:10px;height:3px;border-radius:2px;display:inline-block}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:40;display:none;align-items:flex-end;justify-content:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:40;display:none;align-items:flex-end;justify-content:center}
 .modal.on{display:flex}
 .sheet{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 0 0;width:100%;max-width:760px;max-height:92vh;overflow:auto;padding:14px}
 .empty{color:var(--mute);font-size:13px;padding:12px 0;text-align:center}
@@ -152,19 +155,50 @@ pre{background:var(--bg2);border:1px solid var(--line);border-radius:12px;paddin
 .secthead{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--mute);margin:10px 0 2px}
 .catrow{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:6px;align-items:center;margin:6px 0;font-size:13px}
 .catrow input{padding:8px 6px;text-align:center;font-size:15px;border-radius:8px}
-.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
 .hrow h2{margin:0!important}
 #fBtns{flex-wrap:wrap}
 #fBtns button{min-width:100px}
-.seg button{font-size:13px}
-.how td{vertical-align:top;font-size:13px}
-.how td:first-child{color:var(--text);font-weight:600;width:38%}
+
+/* Origin Atlas SVG Map */
+.atlas-wrap{position:relative;background:#0e0b09;border:1px solid var(--line);border-radius:14px;overflow:hidden;touch-action:none;user-select:none}
+.atlas-wrap svg{width:100%;height:370px;display:block;cursor:grab}
+.atlas-wrap svg:active{cursor:grabbing}
+.atlas-ctrl{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:5px;z-index:4}
+.atlas-ctrl button{width:34px;height:34px;padding:0;font-size:16px;font-weight:700;background:rgba(28,22,18,.92);border:1px solid var(--line);border-radius:10px}
+.atlas-legend{position:absolute;bottom:8px;left:10px;background:rgba(20,16,13,.88);border:1px solid var(--line);border-radius:10px;padding:5px 9px;font-size:10.5px;color:var(--mute);display:flex;gap:10px;align-items:center;pointer-events:none}
+.atlas-legend i{display:inline-block;width:8px;height:8px;border-radius:99px;margin-right:4px}
+.pill-scroll{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.pill-scroll::-webkit-scrollbar{display:none}
+.pill-scroll button{flex:none;padding:6px 11px;border-radius:99px;font-size:12px;background:var(--bg2);color:var(--mute);border:1px solid var(--line)}
+.pill-scroll button.on{background:var(--accent);color:#1a1209;border-color:var(--accent);font-weight:700}
+@keyframes pulseRing{0%{r:13;opacity:.85}100%{r:25;opacity:0}}
+.pin-pulse{animation:pulseRing 2s ease-out infinite}
+.bar-row{margin:8px 0}
+.bar-lbl{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px}
+.bar-track{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:99px}
+
+/* AI Lab Chat */
+.chat-box{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px;max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:13.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.msg.u{align-self:flex-end;background:var(--accent);color:#1a1209;font-weight:500;border-bottom-right-radius:4px}
+.msg.a{align-self:flex-start;background:var(--card);border:1px solid var(--line);color:var(--text);border-bottom-left-radius:4px}
+.msg.sys{align-self:center;background:transparent;color:var(--mute);font-size:12px;text-align:center;padding:4px 8px}
+.ai-coffee-card{margin-top:8px;padding:10px;border-radius:12px;background:var(--bg2);border:1px solid var(--accent)}
+.ai-coffee-card h4{margin:0 0 4px;font-size:14px;color:var(--accent)}
+.ai-coffee-card p{margin:0 0 8px;font-size:12px;color:var(--mute)}
+.chat-form{display:flex;gap:8px;margin-top:10px}
+.chat-form input{flex:1}
 </style>
 </head>
 <body>
 <header>
-  <h1>Coffee <span>Lab OS</span></h1>
-  <p>Sai' Competition Lab &middot; Hyderabad &middot; Intelligent Dripper Matching &amp; Adaptive Extraction</p>
+  <div>
+    <h1>Coffee <span>Lab OS</span></h1>
+    <p>Sai' Competition Lab &middot; Hyderabad &middot; Intelligent Dripper Matching &amp; Adaptive Extraction</p>
+  </div>
+  <button class="ai-hdr-btn" id="hdrAiBtn">&#10024; AI Lab</button>
 </header>
 
 <main>
@@ -253,19 +287,89 @@ pre{background:var(--bg2);border:1px solid var(--line);border-radius:12px;paddin
 <!-- ================= PANTRY ================= -->
 <section id="v-pantry" class="view">
   <div class="card">
-    <h2>Live pantry <span id="pCount" style="color:var(--mute)"></span></h2>
+    <div class="hrow">
+      <h2>Live pantry <span id="pCount" style="color:var(--mute)"></span></h2>
+      <button class="sm pri" id="addCoffeeTop">+ Add coffee</button>
+    </div>
     <div id="pList"></div>
   </div>
-  <div class="card"><button class="pri" id="addCoffee" style="width:100%">+ Add a new coffee</button><div class="note">Includes the recipe: auto-matched dripper, water temperature, grind, ratio, dose, and pulses.</div></div>
+  <div class="card"><button class="pri" id="addCoffee" style="width:100%">+ Add a new coffee &amp; recipe</button><div class="note">Includes region mapping for the Origin Atlas, dripper matching, water temp, grind, ratio, dose, and pulses.</div></div>
 </section>
 
 <!-- ================= VAULT ================= -->
 <section id="v-vault" class="view">
   <div class="card">
-    <h2>Master vault <span id="vCount" style="color:var(--mute)"></span></h2>
-    <input type="search" id="vSearch" placeholder="Search coffee or roaster">
+    <div class="hrow">
+      <h2>Master vault <span id="vCount" style="color:var(--mute)"></span></h2>
+      <button class="sm pri" id="addCoffeeVault">+ Add coffee</button>
+    </div>
+    <input type="search" id="vSearch" placeholder="Search coffee, roaster, region, or notes">
     <div class="seg" id="vFilter" style="margin-top:10px"><button data-v="all" class="on">All</button><button data-v="active">Active</button><button data-v="archived">Archive</button></div>
     <div id="vList" style="margin-top:6px"></div>
+  </div>
+</section>
+
+<!-- ================= ORIGIN ATLAS ================= -->
+<section id="v-atlas" class="view">
+  <div class="card">
+    <div class="hrow">
+      <h2>Origin Atlas <span id="atlasStats" style="color:var(--mute)"></span></h2>
+      <div class="seg" id="atlasMode" style="width:auto;min-width:190px">
+        <button data-v="india" class="on">India Origins</button>
+        <button data-v="global">Global View</button>
+      </div>
+    </div>
+
+    <div class="filters" style="margin-bottom:8px">
+      <select id="aStatus">
+        <option value="all">All Coffees (Pantry + Vault)</option>
+        <option value="active">Active Pantry Only</option>
+        <option value="archived">Archived Vault Only</option>
+      </select>
+      <select id="aCat">
+        <option value="all">All Roast Categories</option>
+        <option value="nordic">Nordic / Geisha</option>
+        <option value="ml">Medium-light</option>
+        <option value="med">Medium</option>
+        <option value="md">Medium-dark / dark</option>
+        <option value="rob">100% Robusta</option>
+      </select>
+    </div>
+
+    <div class="pill-scroll" id="atlasPills" style="margin-bottom:10px"></div>
+
+    <div class="atlas-wrap" id="atlasWrap">
+      <div class="atlas-ctrl">
+        <button id="aZoomIn" title="Zoom in">+</button>
+        <button id="aZoomOut" title="Zoom out">&minus;</button>
+        <button id="aReset" title="Reset view">&#8634;</button>
+      </div>
+      <svg id="atlasSvg" viewBox="0 0 600 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coffee Origin Atlas"></svg>
+      <div class="atlas-legend">
+        <span><i style="background:var(--good)"></i>Active Pantry</span>
+        <span><i style="background:var(--accent)"></i>Vault Only</span>
+        <span>Drag to pan</span>
+      </div>
+    </div>
+
+    <div class="row n" style="margin-top:10px;justify-content:space-between;flex-wrap:wrap">
+      <button class="sm" id="toggleBreakdownBtn">&#128202; Origin Breakdown</button>
+      <button class="sm pri" id="addCoffeeAtlas">+ Add Coffee &amp; Region</button>
+    </div>
+  </div>
+
+  <div class="card" id="breakdownCard" style="display:none">
+    <h2>Origin Breakdown</h2>
+    <div id="breakdownBody"></div>
+  </div>
+
+  <div class="card" id="regionDrawer">
+    <div class="hrow">
+      <h2 id="rdTitle">All Regions</h2>
+      <button class="sm" id="rdClear" style="display:none">Show All Regions</button>
+    </div>
+    <div class="note" id="rdTerroir" style="margin-top:0"></div>
+    <div id="rdList"></div>
   </div>
 </section>
 
@@ -336,6 +440,16 @@ pre{background:var(--bg2);border:1px solid var(--line);border-radius:12px;paddin
 <!-- ================= LAB ================= -->
 <section id="v-lab" class="view">
   <div class="card">
+    <h2>Data Backup &amp; Sync (No-Code)</h2>
+    <div class="note" style="margin-top:0">Export your coffees, recipes, logs, and settings as JSON, or import any backup/dump file to merge cleanly.</div>
+    <div class="row" style="margin-top:10px;flex-wrap:wrap">
+      <button class="pri" id="btnExportJson">Export JSON</button>
+      <button id="btnCopyJson">Copy JSON</button>
+      <button id="btnImportJson">Import JSON</button>
+    </div>
+    <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+  </div>
+  <div class="card">
     <h2>Roast categories</h2>
     <div class="note" style="margin-top:0">Protocol defaults when no custom recipe is saved. Target range is base &plusmn;1&deg;C.</div>
     <div id="catEdit"></div>
@@ -351,15 +465,51 @@ pre{background:var(--bg2);border:1px solid var(--line);border-radius:12px;paddin
     <div id="grList"></div>
   </div>
 </section>
+
+<!-- ================= AI LAB CHAT ================= -->
+<section id="v-ai" class="view">
+  <div class="card">
+    <div class="hrow">
+      <h2>&#10024; AI Coffee Lab Assistant</h2>
+      <button class="sm" id="aiClearBtn">Clear chat</button>
+    </div>
+    <div class="note" style="margin-top:0">Live-synced with your active Brew setup, 11 pantry coffees, recent journal logs, and gear (ZP6, K7, C3S, Switch 02, Amber Neo, Orea O1, Origami).</div>
+
+    <div class="pill-scroll" id="aiPrompts" style="margin:8px 0 10px">
+      <button data-p="Dial in my current brew setup for maximum clarity, bright acidity, and sweetness. Give exact ZP6/K7/C3S clicks, temp, and pour structure.">Dial in my current brew</button>
+      <button data-p="I want to add a new coffee bag. Ask me for the bag details or parse what I paste next into a saveable coffee + recipe card.">Parse a coffee bag + recipe</button>
+      <button data-p="Suggest a Hario V60 Switch 02 hybrid immersion/percolation recipe for my currently selected coffee to maximize sweetness and clean aromatics.">Suggest Switch 02 hybrid recipe</button>
+      <button data-p="Compare my 11 active pantry beans and recommend which 2 I should brew today based on roast age and flavor clarity.">Compare my active beans</button>
+    </div>
+
+    <div class="chat-box" id="aiChatBox"></div>
+
+    <form class="chat-form" id="aiForm">
+      <input type="text" id="aiInput" placeholder="Ask about dialing in, or paste a coffee bag's details to add it..." autocomplete="off">
+      <button type="submit" class="pri" id="aiSendBtn">Send</button>
+    </form>
+
+    <details style="margin-top:12px;margin-bottom:0">
+      <summary>Self-Hosting API Key (GitHub Pages)</summary>
+      <div class="note">Works automatically inside Gemini Canvas preview. When hosting on GitHub Pages, paste your Gemini API key below—it saves locally in your browser (<code>coffeelabos.gemini_key</code>).</div>
+      <div class="row" style="margin-top:6px">
+        <input type="password" id="aiKeyInput" placeholder="AIzaSy...">
+        <button type="button" class="sm pri" id="aiKeySave" style="flex:none">Save Key</button>
+      </div>
+    </details>
+  </div>
+</section>
 </main>
 
 <nav id="nav">
   <button data-v="brew" class="on"><i>&#9749;</i>Brew</button>
   <button data-v="pantry"><i>&#127793;</i>Pantry</button>
   <button data-v="vault"><i>&#128230;</i>Vault</button>
+  <button data-v="atlas"><i>&#128506;</i>Atlas</button>
   <button data-v="logs"><i>&#128211;</i>Logs</button>
   <button data-v="scale"><i>&#9878;</i>Scale</button>
   <button data-v="lab"><i>&#129514;</i>Lab</button>
+  <button data-v="ai"><i>&#10024;</i>AI Lab</button>
 </nav>
 
 <div class="modal" id="modal"><div class="sheet">
@@ -393,14 +543,13 @@ function dialFromZp(g,zp){var v=g.base+(zp-5.4)*g.per;return g.dec>0?r1(v):Math.
 function zpFromDial(g,d){return r1(5.4+(d-g.base)/g.per)}
 function dialTxt(g,zp){var v=dialFromZp(g,zp);return g.short+' '+(g.dec>0?v.toFixed(1):v)}
 function allDialsTxt(zp){return GR.map(function(g){return dialTxt(g,zp)}).join(' / ')}
-function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on')},2400)}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on')},2600)}
 function pad2(n){return String(n).padStart(2,'0')}
 function dstr(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
 function today(){return dstr(new Date())}
 function daysOff(d){if(!d)return null;var n=Math.floor((Date.now()-new Date(d+'T00:00:00').getTime())/86400000);return n>=0?n:null}
 function dayLabel(d){try{return new Date(d+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}catch(e){return d}}
 function shortDay(d){try{return new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})}catch(e){return d}}
-function parseTime(s){s=String(s||'').trim();if(!s)return 0;if(s.indexOf(':')>=0){var p=s.split(':');return (parseInt(p[0],10)||0)*60+(parseInt(p[1],10)||0)}return parseFloat(s)||0}
 function num(v){var n=parseFloat(v);return isNaN(n)?'':n}
 
 /* ---------- reference data ---------- */
@@ -413,6 +562,7 @@ var CAT={
 };
 var DRIP={
   neo:{name:'Amber Neo V60',shape:'Conical, 72 spiral ribs',gOff:0,tOff:0,note:'Brisk laminar drainage. Highlights delicate florals, bright citric acidity, and prevents washed stall.'},
+  switch02:{name:'Hario V60 Switch 02',shape:'Conical glass + immersion valve',gOff:0,tOff:0.5,note:'Borosilicate glass cone with immersion switch. Ideal for cool blooms, hybrid immersion/percolation, and high sweetness.'},
   orea:{name:'Orea V1 Stainless',shape:'Flat-bed, open base',gOff:-0.2,tOff:0,note:'Fast vertical drainage and high thermal retention. Delivers exceptional sweetness and syrupy body for ferments.'},
   origami:{name:'Origami 02',shape:'Conical, fluted',gOff:0,tOff:0,note:'Fluted walls drain very fast. Keep pours center-dominant and low.'},
   kalita:{name:'Kalita 102-D',shape:'Flat-bed wedge',gOff:-0.1,tOff:0,note:'Forgiving flat bed. Pour in steady even circles to bring out chocolate and caramel sugars.'},
@@ -436,76 +586,195 @@ var WHEEL=[
 ];
 var METHODS=['Cupping','Drip','Espresso','Pour-over','French press','Moka pot','Other'];
 
+/* ---------- 10 ORIGIN REGIONS (INDIA + GLOBAL SVG COORDINATES) ---------- */
+var REGIONS={
+  'Chikmagalur':{name:'Chikmagalur',state:'Karnataka, India',elev:'1,050–1,500 m',ix:205,iy:374,gx:325,gy:260,
+    terroir:'Birthplace of Indian coffee in the Western Ghats; shade-grown estates (Kerehaklu, Salawara, Ratnagiri, Kalledevarapura, Baba Budangiri) producing classic washed lots to cutting-edge anoxic naturals.'},
+  'Coorg (Kodagu)':{name:'Coorg (Kodagu)',state:'Karnataka / Wayanad, India',elev:'900–1,200 m',ix:192,iy:406,gx:320,gy:270,
+    terroir:'Lush monsoon-swept southern Western Ghats hills renowned for structured Arabicas and high-grade fine Robustas.'},
+  'BR Hills (Attikan)':{name:'BR Hills (Attikan)',state:'Karnataka, India',elev:'1,500–1,650 m',ix:238,iy:410,gx:332,gy:273,
+    terroir:'High-elevation wildlife corridor bridging the Western and Eastern Ghats; home to Attikan Estate dense, sweet Arabica.'},
+  'Araku Valley':{name:'Araku Valley',state:'Andhra Pradesh, India',elev:'900–1,400 m',ix:328,iy:306,gx:355,gy:242,
+    terroir:'Certified organic, biodynamic tribal smallholder terroir in the Eastern Ghats yielding clean, floral, and stone-fruit washed Arabicas.'},
+  'Koraput (Odisha)':{name:'Koraput (Odisha)',state:'Odisha, India',elev:'900–1,100 m',ix:342,iy:282,gx:358,gy:235,
+    terroir:'Emerging specialty origin in southern Odisha forested hills; mineral-rich red soil producing jaggery-sweet, citrus-lifted naturals.'},
+  'Nagaland (Kohima)':{name:'Nagaland (Kohima)',state:'Nagaland, India',elev:'1,350 m',ix:512,iy:188,gx:398,gy:210,
+    terroir:'Rare Northeast Himalayan foothills micro-lots (Tsiesema Village); cool climate yielding electric citrus, pineapple, and stone-fruit clarity.'},
+  'Mizoram (Lunglei)':{name:'Mizoram (Lunglei)',state:'Mizoram, India',elev:'1,250 m',ix:492,iy:232,gx:392,gy:224,
+    terroir:'Ultra-rare Northeast Indian origin; raised-bed natural lots with lush stone fruit sweetness and deep cocoa structure.'},
+  'Ethiopia (Sidama)':{name:'Ethiopia (Sidama)',state:'Sidama, Ethiopia',elev:'1,850–2,100 m',ix:null,iy:null,gx:180,gy:300,
+    terroir:'Birthplace of Arabica; high-altitude Sidama landraces bursting with stewed strawberry, apricot, and florals.'},
+  'Sumatra (Indonesia)':{name:'Sumatra (Indonesia)',state:'Sumatra, Indonesia',elev:'1,100–1,600 m',ix:null,iy:null,gx:438,gy:328,
+    terroir:'Volcanic highland terroir famous for wet-hulled (Giling Basah) coffees with heavy body, savory herbs, and rustic spice.'},
+  'Global / Americas':{name:'Global / Americas',state:'Americas & International',elev:'Various',ix:null,iy:null,gx:84,gy:176,
+    terroir:'International specialty micro-lots, Panama Geishas, and innovative fruit co-ferments from global roasters.'}
+};
+
 function C(id,name,roaster,cat,status,o){
-  var c={id:id,name:name,roaster:roaster||'',proc:'',cat:cat,status:status,roastDate:'',dose:15,note:'',
+  var c={id:id,name:name,roaster:roaster||'',region:'Chikmagalur',proc:'',cat:cat,status:status,roastDate:'',dose:15,note:'',
     producer:'',varietal:'',roastLevel:'',roasterNotes:[],otherNotes:[],typical:[],src:'',caveat:''};
   for(var k in o)c[k]=o[k];return c;
 }
 
-/* Master beans array */
+/* ---------- ALL 39 COFFEES FROM coffee_lab_os_data.txt (11 ACTIVE + 28 ARCHIVED) ---------- */
 var COFFEES=[
-  /* ACTIVE PANTRY */
+  /* 11 ACTIVE PANTRY COFFEES */
+  C('kal-bal','Kalledevarapura Estate (Balanced)','Blue Tokai','ml','active',{
+    roastDate:'2026-11-12',proc:'Pulp Sun Dried (PSD / Honey)',producer:'Chikmagalur, Karnataka, India (1,280 – 1,340 MASL)',varietal:'Arabica S795',roastLevel:'Medium-light',
+    region:'Chikmagalur',note:'Optimal balance. Steady, low-height pour to preserve flavor clarity and silky sweetness.',
+    recipe:{dripper:'ceramic',temp:89,zp:4.4,ratio:14.5,bloomT:40,pours:3}
+  }),
+  C('subko-556','Subko - Salawara Estate Lot #556','Subko','med','active',{
+    roastDate:'2026-09-30',proc:'Carbonic Maceration HSD',producer:'Salawara Estate, Chikmagalur, Karnataka',
+    region:'Chikmagalur',recipe:{dripper:'orea',temp:88,zp:5.6,ratio:15.5,bloomT:45,pours:3}
+  }),
+  C('exst-sr','Summer Rush','EXST Coffee Lab','ml','active',{
+    roastDate:'2026-10-13',proc:'Co-Fermented Natural',producer:'India',region:'Chikmagalur',
+    roasterNotes:['Watermelon','Sour Raw Mango','Sweet Finish'],note:'Fruit co-ferment with high solubility. Drop brew temp to 89°C–90°C and use low agitation.',
+    recipe:{dripper:'orea',temp:90,zp:5.0,ratio:16.5,bloomT:45,pours:3}
+  }),
+  C('exst-hc','Holiday Cheer','EXST Coffee Lab','ml','active',{
+    roastDate:'2026-10-13',proc:'Vacuum Shock Natural',producer:'India',region:'Chikmagalur',
+    recipe:{dripper:'orea',temp:91,zp:5.2,ratio:16.0,bloomT:45,pours:3}
+  }),
+  C('exst-mm','Morning Mist','EXST Coffee Lab','ml','active',{
+    roastDate:'2026-10-13',proc:'Washed',producer:'India',region:'Chikmagalur',
+    recipe:{dripper:'neo',temp:93,zp:5.3,ratio:16.0,bloomT:45,pours:3}
+  }),
+  C('hl-sbr','Salawara Bio Reactor','Half Light','ml','active',{
+    roastDate:'2026-10-12',proc:'Bio Reactor Yeast Natural 48 Hrs',producer:'Salawara Estate, Chikmagalur, Karnataka',region:'Chikmagalur',
+    roasterNotes:['Seabuckthorn Juice','Wild Honey','Lemon Zest'],note:'Keep water at 91°C to tame citric acidity. Low agitation, fast conical flow.',
+    recipe:{dripper:'orea',temp:91,zp:5.1,ratio:16.0,bloomT:45,pours:3}
+  }),
   C('subko-cw3','Subko Kerehaklu (Lot CW3)','Subko Specialty Coffee Roasters','nordic','active',{
-    roastDate:'2026-08-26',proc:'Aerobic Washed (Cultured 47H)',producer:'Pranoy Thipaiah, Kerehaklu Estate (Karnataka)',varietal:'SLN 9 (1158 MASL)',roastLevel:'Light Filter (Agtron 89)',
-    roasterNotes:['Orange Creamsicle','Green Grape','Caramel'],note:'High flow required to highlight sparkling malic/citric acidity. Brew @ 94°C on Amber Neo V60.',
+    roastDate:'2026-08-26',proc:'Aerobic Washed (Cultured 47H)',producer:'Pranoy Thipaiah, Kerehaklu Estate, Chikmagalur, Karnataka',varietal:'SLN 9 (1158 MASL)',roastLevel:'Light Filter (Agtron 89)',
+    region:'Chikmagalur',roasterNotes:['Orange Creamsicle','Green Grape','Caramel'],note:'High flow required to highlight sparkling malic/citric acidity. Brew @ 94°C on Amber Neo V60.',
     recipe:{dripper:'neo',temp:94,zp:5.2,ratio:16.0,bloomT:45,pours:3}
   }),
-  C('ng-nana','Nice Guys Coffee Nana','Nice Guys Coffee','med','active',{
-    roastDate:'2026-10-06',proc:'Washed',producer:'Baba Budangiri, Karnataka',varietal:'100% Arabica',roastLevel:'Medium',
-    roasterNotes:['Milk Chocolate','Citrus','Dates'],note:'Smooth, balanced comfort profile. Keep temp @ 90°C to accentuate sweet dates and milk chocolate.',
-    recipe:{dripper:'neo',temp:90,zp:5.4,ratio:16.0,bloomT:45,pours:3}
-  }),
-  C('bw-future','Black & White: Strawberry Shortcake','Black & White Coffee Roasters','nordic','active',{
-    proc:'Anaerobic Natural / Co-ferment',producer:'Single Estate',varietal:'Arabica',roastLevel:'Light (Funky Ferment)',
-    roasterNotes:['Strawberry','Lemon Zest','Sponge Cake','Cool Whip'],note:'High solubles and funky esters! Use lower water temp (89°C) and flat bed or Neo to avoid vinegar astringency.',
-    recipe:{dripper:'orea',temp:89,zp:5.6,ratio:16.0,bloomT:45,pours:3}
-  }),
-  C('broot-df','Broot Deep Field','BROOT Coffee Roasters','ml','active',{
-    roastDate:'2026-10-06',proc:'Natural (sun-dried)',producer:'Smallholder Cooperatives, Eastern Ghats (Koraput)',varietal:'Arabica',roastLevel:'Medium-light (Depth 36)',
-    roasterNotes:['Jaggery','Milk Chocolate','Candied Orange'],note:'Natural sweetness and cocoa body. Thrives on flat-bed Orea V1 or Amber Neo.',
+  C('broot-df','Broot Deep Field','BROOT Coffee Roasters (New Delhi)','ml','active',{
+    roastDate:'2026-10-06',proc:'Natural (sun-dried)',producer:'Smallholder Cooperatives, Eastern Ghats (Koraput, Odisha)',roastLevel:'Medium-light (Depth 36)',
+    region:'Koraput (Odisha)',roasterNotes:['Jaggery','Milk Chocolate','Candied Orange'],note:'Natural sweetness and cocoa body. Thrives on flat-bed Orea V1 or Amber Neo.',
     recipe:{dripper:'orea',temp:91,zp:5.6,ratio:15.5,bloomT:45,pours:4}
+  }),
+  C('ph7','PH-Seven Robusta-AA','PH-Seven','rob','active',{
+    proc:'Washed / Natural Robusta',producer:'Wayanad / Coorg, India',region:'Coorg (Kodagu)',note:'100% Robusta.',
+    recipe:{dripper:'neo',temp:85,zp:7.2,ratio:14.0,bloomT:45,pours:3}
+  }),
+  C('tims','Tim Hortons Signature','Tim Hortons','med','active',{
+    proc:'Washed Blend',producer:'Central & South America',region:'Global / Americas',
+    recipe:{dripper:'ceramic',temp:89,zp:6.2,ratio:15.0,bloomT:45,pours:3}
   }),
   C('unakki','ROAST Coffee Unakki Washed Arabica','ROAST Coffee','ml','active',{
-    base:91,zp:5.4,roastDate:'2026-10-03',proc:'Washed',producer:'Unakki Estate, Chikmagalur',varietal:'Chandragiri',roastLevel:'Medium-Light (Agtron 68)',
-    roasterNotes:['Apricot','Cane Sugar','Honey'],note:'Delicate washed sweetness and stone fruit. Fast Neo V60 prevents stalling.',
+    roastDate:'2026-10-03',proc:'Washed',producer:'Unakki Estate, Chikmagalur',varietal:'Chandragiri',roastLevel:'Medium-Light (Agtron 68)',
+    region:'Chikmagalur',roasterNotes:['Apricot','Cane Sugar','Honey'],note:'Delicate washed sweetness and stone fruit. Fast Neo V60 prevents stalling.',
     recipe:{dripper:'neo',temp:92,zp:5.4,ratio:16.0,bloomT:45,pours:3}
   }),
-  C('rumba','DAK Coffee Roasters Rumba','DAK Coffee Roasters','nordic','active',{
-    dose:10,proc:'Natural, yeast-assisted semi-anaerobic',producer:'Gatta Farm, Sidama, Ethiopia',varietal:'Local landrace',roastLevel:'Light',
-    roasterNotes:['Stewed Strawberry','Apricot','Brown Sugar'],note:'Kept frozen. Grind straight from frozen.',
-    recipe:{dripper:'orea',temp:92,zp:5.4,ratio:16.0,bloomT:45,pours:3}
-  }),
-  C('pink-lem','Pink Lemonade','Grey Soul Coffee Roasters','nordic','active',{
-    proc:'Anaerobic natural, raised-bed dried',producer:'Tsiesema Village, Kohima, Nagaland',varietal:'Chandragiri',roastLevel:'Light / ultra-light',
-    roasterNotes:['Orange','Apple','Chocolate','Pineapple','Blueberry'],
-    recipe:{dripper:'neo',temp:93,zp:5.4,ratio:16.0,bloomT:45,pours:3}
-  }),
-  C('subko-rat','Subko Ratnagiri (Pearl)','Subko','nordic','active',{
-    proc:'Naturals + anaerobic honey',producer:'Ratnagiri Estate, Karnataka',varietal:'Arabica + Catuai',roastLevel:'Medium (Omni roast, Agtron 65)',
-    roasterNotes:['Raw mango','Blossom honey','Hazelnut tart'],
-    recipe:{dripper:'orea',temp:91,zp:5.6,ratio:15.5,bloomT:45,pours:4}
-  }),
 
-  /* FINISHED / ARCHIVED BAGS */
-  C('broot-sl','Broot Sur Lie','Broot','ml','archived',{note:'Bag finished.'}),
-  C('bold2','Bold Edition #2','','md','archived',{zp:6.8,note:'Bag finished.'}),
-  C('ph7','PH-Seven Robusta-AA','PH-Seven','rob','archived',{zp:7.2,note:'100% Robusta. Bag finished.'}),
-  C('tims','Tim Hortons Signature','Tim Hortons','med','archived',{zp:6.2,note:'Bag finished.'}),
-  C('raxidi','Roastery Raxidi Lobo','Roastery','med','archived',{proc:'Anaerobic natural',note:'Bag finished.'}),
-  C('geisha','ROAST Coffee Golden Geisha','ROAST Coffee','nordic','archived',{proc:'Geisha easy-pour sachets',note:'Finished.'}),
-  C('araku-mon','Araku Monsoon Edit','Araku','ml','archived',{note:'Archived recipe for Amber Neo.'}),
-  C('broot-mt','Broot Moss Theory','Broot','ml','archived',{note:'Bag finished.'}),
-  C('bt-sal','Blue Tokai Salawara','Blue Tokai','ml','archived',{note:'Bag finished.'}),
-  C('grey-miz','Grey Soul Mizoram #4','Grey Soul','md','archived',{note:'Bag finished.'}),
-  C('veer-sh','Veer Attikan Sholiga','Veer Attikan','med','archived',{note:'Bag finished.'})
+  /* 28 ARCHIVED VAULT COFFEES */
+  C('bw-future','Black & White: Strawberry Shortcake','Black & White Coffee Roasters','nordic','archived',{
+    proc:'Anaerobic Natural / Co-ferment',producer:'Single Estate (Colombia/Ethiopia)',region:'Global / Americas',
+    roasterNotes:['Strawberry','Lemon Zest','Sponge Cake','Cool Whip'],note:'High solubles and funky esters! Use lower water temp (89°C) and flat bed or Neo to avoid vinegar astringency.',
+    recipe:{dripper:'orea',temp:89,zp:5.6,ratio:16.0}
+  }),
+  C('ng-nana','Nice Guys Coffee Nana','Nice Guys Coffee','med','archived',{
+    roastDate:'2026-10-06',proc:'Washed',producer:'Baba Budangiri, Chikmagalur, Karnataka',region:'Chikmagalur',
+    roasterNotes:['Milk Chocolate','Citrus','Dates'],note:'Smooth, balanced comfort profile. Keep temp @ 90°C to accentuate sweet dates and milk chocolate.',
+    recipe:{dripper:'neo',temp:90,zp:5.4,ratio:16.0}
+  }),
+  C('subko-rat','Subko Ratnagiri (Pearl)','Subko','nordic','archived',{
+    proc:'Naturals + anaerobic honey',producer:'Ratnagiri Estate, Chikmagalur, Karnataka',varietal:'Arabica + Catuai',roastLevel:'Medium (Omni roast, Agtron 65)',
+    region:'Chikmagalur',roasterNotes:['Raw mango','Blossom honey','Hazelnut tart'],
+    recipe:{dripper:'orea',temp:91,zp:5.6,ratio:15.5}
+  }),
+  C('pink-lem','Pink Lemonade','Grey Soul Coffee Roasters','nordic','archived',{
+    proc:'Anaerobic natural, raised-bed dried',producer:'Tsiesema Village, Kohima, Nagaland',varietal:'Chandragiri',roastLevel:'Light / ultra-light',
+    region:'Nagaland (Kohima)',roasterNotes:['Orange','Apple','Chocolate','Pineapple','Blueberry'],
+    recipe:{dripper:'neo',temp:93,zp:5.4,ratio:16.0}
+  }),
+  C('broot-sl','Broot Sur Lie','Broot','ml','archived',{
+    proc:'Sur lie',producer:'India',region:'Chikmagalur',recipe:{dripper:'neo',temp:91,zp:5.6,ratio:15.5}
+  }),
+  C('broot-mt','Broot Moss Theory','Broot','ml','archived',{
+    dose:25,producer:'India',region:'Chikmagalur',note:'Works well as a Japanese iced brew: 25 g dose.',recipe:{dripper:'neo',temp:91,zp:5.6,ratio:15.5}
+  }),
+  C('raxidi','Roastery Raxidi Lobo','Roastery','med','archived',{
+    proc:'Anaerobic natural',producer:'Raxidi Lobo Estate, Chikmagalur, Karnataka',region:'Chikmagalur',
+    roasterNotes:['Mosambi','Green apple','Plum'],recipe:{dripper:'orea',temp:89,zp:5.6,ratio:15.0}
+  }),
+  C('bold2','Bold Edition #2','','md','archived',{
+    region:'Chikmagalur',recipe:{dripper:'ceramic',temp:86,zp:6.8,ratio:14.5}
+  }),
+  C('geisha','ROAST Coffee Golden Geisha (Easy Pour sachets)','ROAST Coffee','nordic','archived',{
+    proc:'Geisha, nitro-flushed, 5 sachets',producer:'Panama / Specialty Geisha',region:'Global / Americas',
+    note:'Drip sachets: roughly 150-160 g water each.',recipe:{dripper:'neo',temp:93,zp:5.4,ratio:15.5}
+  }),
+  C('rumba','DAK Coffee Roasters Rumba','DAK Coffee Roasters','nordic','archived',{
+    dose:10,proc:'Natural, yeast-assisted semi-anaerobic',producer:'Gatta Farm, Sidama, Ethiopia',varietal:'Local landrace',roastLevel:'Light',
+    region:'Ethiopia (Sidama)',roasterNotes:['Stewed strawberry','Apricot','Brown sugar'],
+    note:'20 g total in two 10 g packets, kept frozen. Grind from frozen.',recipe:{dripper:'orea',temp:92,zp:5.4,ratio:16.0}
+  }),
+  C('araku-sel','Araku Selection','Araku','ml','archived',{producer:'Araku Valley, Andhra Pradesh',region:'Araku Valley',recipe:{dripper:'neo',temp:91,zp:5.6,ratio:15.5}}),
+  C('araku-mon','Araku Monsoon Edit','Araku','ml','archived',{producer:'Araku Valley, Andhra Pradesh',region:'Araku Valley',recipe:{dripper:'neo',temp:91,zp:5.6,ratio:15.5}}),
+  C('araku-mc','Araku Micro Climate','Araku','ml','archived',{producer:'Araku Valley, Andhra Pradesh',region:'Araku Valley',recipe:{dripper:'neo',temp:91,zp:5.6,ratio:15.5}}),
+  C('c7-baar','Corridor Seven Baarbara','Corridor Seven','ml','archived',{producer:'Baarbara Estate, Chikmagalur, Karnataka',region:'Chikmagalur',recipe:{dripper:'neo',temp:91,zp:5.6,ratio:15.5}}),
+  C('c7-div','Corridor Seven Divenchi','Corridor Seven','ml','archived',{producer:'Chikmagalur, Karnataka',region:'Chikmagalur',recipe:{dripper:'neo',temp:91,zp:5.6,ratio:15.5}}),
+  C('tul-sw','Tulum Swell','Tulum','ml','archived',{producer:'Karnataka, India',region:'Chikmagalur',recipe:{dripper:'neo',temp:91,zp:5.6,ratio:15.5}}),
+  C('tul-lu','Tulum Lumen','Tulum','ml','archived',{producer:'Karnataka, India',region:'Chikmagalur',recipe:{dripper:'neo',temp:91,zp:5.6,ratio:15.5}}),
+  C('tul-ba','Tulum Baarbara','Tulum','ml','archived',{producer:'Baarbara Estate, Chikmagalur, Karnataka',region:'Chikmagalur',recipe:{dripper:'neo',temp:91,zp:5.6,ratio:15.5}}),
+  C('bloom-vvg','Bloom Vin Van Gogh','Bloom','ml','archived',{producer:'India',region:'Chikmagalur',recipe:{dripper:'neo',temp:91,zp:5.6,ratio:15.5}}),
+  C('bh-agh','Bili Hu Aghora','Bili Hu','ml','archived',{producer:'Aghora Estate, Chikmagalur, Karnataka',region:'Chikmagalur',recipe:{dripper:'neo',temp:91,zp:5.6,ratio:15.5}}),
+  C('bh-arb','Bili Hu Arabica Blend','Bili Hu','ml','archived',{producer:'Chikmagalur, Karnataka',region:'Chikmagalur',recipe:{dripper:'neo',temp:91,zp:5.6,ratio:15.5}}),
+  C('hl-sal2','Half Light Salawara #02','Half Light','ml','archived',{producer:'Salawara Estate, Chikmagalur, Karnataka',region:'Chikmagalur',recipe:{dripper:'neo',temp:91,zp:5.6,ratio:15.5}}),
+  C('toise-enc','Toise Brewstudio The Enchanter','Toise Brewstudio','ml','archived',{producer:'Kerehaklu Estate, Chikmagalur, Karnataka',region:'Chikmagalur',recipe:{dripper:'neo',temp:91,zp:5.6,ratio:15.5}}),
+  C('elb-gg','El Bueno Golden Glow (Ratnagiri)','El Bueno','ml','archived',{producer:'Ratnagiri Estate, Chikmagalur, Karnataka',region:'Chikmagalur',recipe:{dripper:'neo',temp:91,zp:5.6,ratio:15.5}}),
+  C('sbux-bm','Starbucks Benchmark','Starbucks','md','archived',{producer:'Sumatra / Blend',region:'Sumatra (Indonesia)',note:'Used as a benchmark.',recipe:{dripper:'ceramic',temp:86,zp:6.6,ratio:14.5}}),
+  C('bt-sal','Blue Tokai Salawara','Blue Tokai','ml','archived',{producer:'Salawara Estate, Chikmagalur, Karnataka',region:'Chikmagalur',note:'Bag finished.',recipe:{dripper:'neo',temp:91,zp:5.6,ratio:15.5}}),
+  C('grey-miz','Grey Soul Mizoram #4','Grey Soul','md','archived',{producer:'Lunglei, Mizoram',region:'Mizoram (Lunglei)',note:'Bag finished.',recipe:{dripper:'ceramic',temp:86,zp:6.4,ratio:14.5}}),
+  C('veer-sh','Veer Attikan Sholiga','Veer Attikan','med','archived',{producer:'Attikan Estate, Biligiriranga Hills, Karnataka',region:'BR Hills (Attikan)',note:'Bag finished.',recipe:{dripper:'ceramic',temp:89,zp:5.8,ratio:15.0}})
+];
+
+/* ---------- PRE-LOADED 3 BREW JOURNAL ENTRIES ---------- */
+var SEED_LOGS=[
+  {
+    id:'seed-log-20261105',ts:1762336800000,brewDate:'2026-11-05',coffeeId:'exst-mm',
+    name:'Morning Mist',roaster:'EXST Coffee Lab',roastDate:'2026-10-13',producer:'India',varietal:'',
+    roastLevel:'Light',process:'Washed',waterTemp:93,dose:15,yield:240,time:'',dripper:'kalita',
+    dial:'ZP6 5.2 / K7 73 / C3S 13',
+    notes:'Really good fig taste and stone fruit taste, tea like body in zp6, velvet texture, little sourness, but sweet mouthfeel',
+    tastes:'Chocolate, caramel, fig, tea body, unripe green grapes',rating:0,methods:['Pour-over'],methodOther:'',wheel:{}
+  },
+  {
+    id:'seed-log-20261102',ts:1762077600000,brewDate:'2026-11-02',coffeeId:'ng-nana',
+    name:'Nice Guys Coffee Nana',roaster:'Nice Guys Coffee',roastDate:'2026-10-06',producer:'Baba Budangiri, Chikmagalur, Karnataka',varietal:'',
+    roastLevel:'Medium',process:'Washed',waterTemp:90,dose:20,yield:320,time:'3:19',dripper:'neo',
+    dial:'ZP6 5.4 / K7 75 / C3S 13',
+    notes:'Need to bring time down other wise really good extraction not the best so far but good sweet and full mouth feel, heavy velvet texture, cocoa after taste, one of the best Indian coffee so far',
+    tastes:'Caramel, milk chocolate, sweet, stone fruit - fig',rating:4,methods:['Pour-over'],methodOther:'',
+    wheel:{sweet:5,acid:0,floral:0,spicy:0,salty:0,berry:0,citrus:5,stone:0,choc:5,caramel:5,smoky:0,bitter:0,savory:0,body:0,clean:0,finish:0}
+  },
+  {
+    id:'seed-log-20261010',ts:1760090400000,brewDate:'2026-10-10',coffeeId:'rumba',
+    name:'DAK Coffee Roasters Rumba',roaster:'DAK Coffee Roasters',roastDate:'',producer:'Gatta Farm, Sidama, Ethiopia',varietal:'Local landrace',
+    roastLevel:'Light',process:'Natural, yeast-assisted semi-anaerobic',waterTemp:90,dose:10,yield:150,time:'3:16',dripper:'orea',
+    dial:'ZP6 5.2 / C3S 13',notes:'',
+    tastes:'Strawberry Jam, Apricot, Plum, Chocolate, Sweet, Brown Sugar',rating:4,methods:['Pour-over'],methodOther:'',
+    wheel:{sweet:0,acid:0,floral:0,spicy:0,salty:0,berry:5,citrus:0,stone:5,choc:5,caramel:0,smoky:0,bitter:0,savory:0,body:0,clean:0,finish:5}
+  }
 ];
 
 /* ---------- state & storage ---------- */
-var KEY='coffeelabos.v3';
-var S={v:3,coffees:clone(COFFEES),log:[]};
+var KEY='coffeelabos.v4';
+var OLD_KEY='coffeelabos.v3';
+var GEMINI_KEY_STORAGE='coffeelabos.gemini_key';
+var S={v:4,coffees:clone(COFFEES),log:clone(SEED_LOGS)};
 
 function seedById(id){for(var i=0;i<COFFEES.length;i++)if(COFFEES[i].id===id)return COFFEES[i];return null}
-function fillMissing(c){var s=seedById(c.id);if(!s)return c;for(var k in s){if(c[k]===undefined)c[k]=clone(s[k])}return c}
+function fillMissing(c){
+  var s=seedById(c.id);
+  if(s){for(var k in s){if(c[k]===undefined)c[k]=clone(s[k])}}
+  if(!c.region)c.region=s?s.region:'Chikmagalur';
+  return c;
+}
 function dripKeyByName(n){for(var k in DRIP)if(DRIP[k].name===n)return k;return ''}
 function coffeeIdByName(n){for(var i=0;i<S.coffees.length;i++)if(S.coffees[i].name===n)return S.coffees[i].id;return ''}
 function newLogId(){return 'l'+Date.now().toString(36)+Math.floor(Math.random()*1000).toString(36)}
@@ -513,16 +782,17 @@ function newLogId(){return 'l'+Date.now().toString(36)+Math.floor(Math.random()*
 function migrateLogEntry(l){
   if(l.wheel!==undefined&&l.brewDate)return l;
   var d=new Date(l.ts||Date.now());
-  return {id:newLogId(),ts:l.ts||Date.now(),brewDate:dstr(d),coffeeId:coffeeIdByName(l.coffee),name:l.coffee||'',roaster:'',roastDate:'',producer:'',varietal:'',roastLevel:'',process:'',
+  return {id:l.id||newLogId(),ts:l.ts||Date.now(),brewDate:dstr(d),coffeeId:coffeeIdByName(l.coffee),name:l.coffee||'',roaster:'',roastDate:'',producer:'',varietal:'',roastLevel:'',process:'',
     waterTemp:l.temp!=null?l.temp:'',dose:l.dose!=null?l.dose:'',yield:l.water!=null?l.water:'',time:l.time?fmt(l.time):'',dripper:dripKeyByName(l.dripper),
     dial:l.grinder==='zp6'?('ZP6 '+Number(l.dial).toFixed(1)):('K7 '+l.dial),notes:l.note||'',tastes:'',rating:l.rating||0,methods:['Pour-over'],methodOther:'',wheel:{}};
 }
 
 function loadRaw(){
   try{
-    var j=JSON.parse(localStorage.getItem(KEY)||'null');
+    var raw=localStorage.getItem(KEY)||localStorage.getItem(OLD_KEY);
+    var j=JSON.parse(raw||'null');
     if(j&&j.coffees&&j.coffees.length){
-      S=j;S.coffees.forEach(fillMissing);S.log=(S.log||[]).map(migrateLogEntry);return;
+      S=j;S.v=4;S.coffees.forEach(fillMissing);S.log=(S.log||[]).map(migrateLogEntry);return;
     }
   }catch(e){}
 }
@@ -532,11 +802,17 @@ function mergeSeeds(){
   COFFEES.forEach(function(c){
     var cur=getCoffee(c.id);
     if(!cur){
-      S.coffees.unshift(clone(c));
+      S.coffees.push(clone(c));
     } else {
       if(!cur.recipe && c.recipe) cur.recipe=clone(c.recipe);
-      if(!cur.roasterNotes && c.roasterNotes) cur.roasterNotes=clone(c.roasterNotes);
+      if((!cur.roasterNotes||!cur.roasterNotes.length) && c.roasterNotes) cur.roasterNotes=clone(c.roasterNotes);
+      if(!cur.region) cur.region=c.region;
     }
+  });
+  var logIds={};
+  S.log.forEach(function(l){if(l.id)logIds[l.id]=1});
+  SEED_LOGS.forEach(function(sl){
+    if(!logIds[sl.id]) S.log.push(clone(sl));
   });
 }
 
@@ -568,26 +844,25 @@ function go(v){
   $$('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
   if(v==='pantry')renderPantry();
   if(v==='vault')renderVault();
+  if(v==='atlas')renderAtlas();
   if(v==='logs')renderLogs();
   if(v==='lab')renderLab();
+  if(v==='ai')renderAiWelcome();
   window.scrollTo(0,0);
 }
 $('#nav').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.dataset.v)});
+$('#hdrAiBtn').onclick=function(){go('ai')};
 
-/* ---------- intelligent dripper matching & best dripper helper ---------- */
+/* ---------- intelligent dripper matching ---------- */
 function bestDripper(c){
   if(!c)return '';
   var r=c.recipe||{};
   return (r.dripper&&DRIP[r.dripper])?r.dripper:'';
 }
-
 function getAutoDripper(c){
   if(!c)return 'neo';
-  var bd=bestDripper(c);
-  if(bd)return bd;
-
+  var bd=bestDripper(c);if(bd)return bd;
   var blob=((c.proc||'')+' '+(c.roastLevel||'')+' '+(c.note||'')+' '+(c.roasterNotes||[]).join(' ')).toLowerCase();
-  
   if(blob.indexOf('anaerobic')>=0||blob.indexOf('co-ferment')>=0||blob.indexOf('funky')>=0||blob.indexOf('honey')>=0||blob.indexOf('natural')>=0){
     return DRIP.orea?'orea':'neo';
   }
@@ -601,7 +876,7 @@ function getAutoDripper(c){
 }
 
 /* ---------- brew engine ---------- */
-var B={coffeeId:'',method:'hot',dripper:'neo',dose:15,temp:91,grinder:'k7',zp:5.6};
+var B={coffeeId:'',method:'hot',dripper:'ceramic',dose:15,temp:89,grinder:'k7',zp:4.4};
 var jForm=null;
 
 function recOf(c){return c.recipe||{}}
@@ -616,10 +891,8 @@ function ratioOf(c){var r=recOf(c);return r.ratio!=null?r.ratio:CAT[c.cat].ratio
 function resetToCoffee(){
   var c=getCoffee(B.coffeeId);if(!c)return;
   var ic=B.method==='iced';
-  
   B.dripper=getAutoDripper(c);
   if(!DRIP[B.dripper])B.dripper=Object.keys(DRIP)[0];
-
   B.dose=c.dose||15;
   B.temp=baseOf(c)+(ic?2:0);
   B.zp=r1(recZpOf(c,B.dripper)-(ic?0.2:0));
@@ -673,7 +946,7 @@ function update(){
   dial.step=String(g.step);
   dial.value=g.dec>0?dialFromZp(g,B.zp).toFixed(1):dialFromZp(g,B.zp);
   $('#dialHint').textContent='Recommended: '+allDialsTxt(R.rec);
-  
+
   $('#bDrip').value=B.dripper;
   var autoK=getAutoDripper(c);
   $('#autoDripTag').textContent=B.dripper===autoK?'(auto-suggested)':DRIP[B.dripper].name;
@@ -685,6 +958,7 @@ function update(){
 
   var d=daysOff(c.roastDate);
   var info=['<span class="chip">'+esc(R.cat.label)+'</span>'];
+  if(c.region)info.push('<span class="chip reg">'+esc(c.region)+'</span>');
   if(c.roastDate)info.push('<span class="chip '+(d!=null&&d<7?'warn':'good')+'">Roasted '+esc(c.roastDate)+(d!=null?' ('+d+' d off roast)':'')+'</span>');
   if(c.proc)info.push('<span class="chip">'+esc(c.proc)+'</span>');
   $('#bCoffeeInfo').innerHTML=info.join('');
@@ -709,18 +983,8 @@ function update(){
   if(jForm&&!jForm.isDirty())jForm.prefill();
 }
 
-function curStepIndex(t){
-  if(!R)return -1;
-  var idx=-1;
-  for(var i=0;i<R.steps.length;i++){if(t>=R.steps[i].t)idx=i}
-  return idx;
-}
-function currentTarget(){
-  if(!R)return 0;
-  var i=curStepIndex(TM.elapsed());
-  if(i<0)i=0;
-  return R.steps[i].cum;
-}
+function curStepIndex(t){if(!R)return -1;var idx=-1;for(var i=0;i<R.steps.length;i++){if(t>=R.steps[i].t)idx=i}return idx}
+function currentTarget(){if(!R)return 0;var i=curStepIndex(TM.elapsed());if(i<0)i=0;return R.steps[i].cum}
 function renderSteps(){
   if(!R)return;
   var t=TM.elapsed(),idx=(TM.running||t>0)?curStepIndex(t):-1;
@@ -737,11 +1001,7 @@ var TM={running:false,t0:0,acc:0,
   pause:function(){if(this.running){this.acc+=performance.now()-this.t0;this.running=false;$('#tmrGo').textContent='Resume';if(jForm&&!jForm.isDirty())jForm.prefill()}},
   reset:function(){this.running=false;this.acc=0;$('#tmrGo').textContent='Start';draw()}
 };
-function draw(){
-  $('#tmr').textContent=fmt(TM.elapsed());
-  renderSteps();
-  $('#lvT').textContent=currentTarget()||'–';
-}
+function draw(){$('#tmr').textContent=fmt(TM.elapsed());renderSteps();$('#lvT').textContent=currentTarget()||'–'}
 setInterval(function(){if(TM.running)draw()},200);
 $('#tmrGo').onclick=function(){TM.running?TM.pause():TM.start();draw()};
 $('#tmrReset').onclick=function(){TM.reset()};
@@ -762,25 +1022,11 @@ function fillSelects(){
   $('#coffeeNames').innerHTML=S.coffees.map(function(c){return '<option value="'+esc(c.name)+'">'}).join('');
 }
 
-$('#bCoffee').onchange=function(){
-  B.coffeeId=this.value;
-  resetToCoffee();
-  update();
-};
-$('#bDrip').onchange=function(){
-  B.dripper=this.value;
-  var c=getCoffee(B.coffeeId);
-  var ic=B.method==='iced';
-  B.zp=r1(recZpOf(c,B.dripper)-(ic?0.2:0));
-  update();
-};
+$('#bCoffee').onchange=function(){B.coffeeId=this.value;resetToCoffee();update()};
+$('#bDrip').onchange=function(){B.dripper=this.value;var c=getCoffee(B.coffeeId);var ic=B.method==='iced';B.zp=r1(recZpOf(c,B.dripper)-(ic?0.2:0));update()};
 $('#bMethod').onclick=function(e){
   var b=e.target.closest('button');if(!b||b.dataset.v===B.method)return;
-  var toIced=b.dataset.v==='iced';
-  B.method=b.dataset.v;
-  B.temp=r1(B.temp+(toIced?2:-2));
-  B.zp=r1(B.zp+(toIced?-0.2:0.2));
-  update();
+  var toIced=b.dataset.v==='iced';B.method=b.dataset.v;B.temp=r1(B.temp+(toIced?2:-2));B.zp=r1(B.zp+(toIced?-0.2:0.2));update();
 };
 function renderGrinderBtns(){
   if(!GR.some(function(g){return g.id===B.grinder}))B.grinder=GR[0].id;
@@ -791,16 +1037,8 @@ $('#bDose').onchange=function(){B.dose=clamp(parseFloat(this.value)||15,5,60);up
 $('#doseM').onclick=function(){B.dose=clamp(r1(B.dose-0.5),5,60);update()};
 $('#doseP').onclick=function(){B.dose=clamp(r1(B.dose+0.5),5,60);update()};
 $('#bTempR').oninput=function(){B.temp=parseFloat(this.value);update()};
-$('#bDial').onchange=function(){
-  var v=parseFloat(this.value);if(isNaN(v))return;
-  B.zp=clamp(zpFromDial(gr(B.grinder),v),2,10);update();
-};
-function nudgeDial(dir){
-  var g=gr(B.grinder),cur=dialFromZp(g,B.zp);
-  var nv=g.dec>0?r1(cur+dir*g.step):cur+dir*g.step;
-  B.zp=clamp(zpFromDial(g,nv),2,10);
-  update();
-}
+$('#bDial').onchange=function(){var v=parseFloat(this.value);if(isNaN(v))return;B.zp=clamp(zpFromDial(gr(B.grinder),v),2,10);update()};
+function nudgeDial(dir){var g=gr(B.grinder),cur=dialFromZp(g,B.zp);var nv=g.dec>0?r1(cur+dir*g.step):cur+dir*g.step;B.zp=clamp(zpFromDial(g,nv),2,10);update()}
 $('#dialM').onclick=function(){nudgeDial(-1)};
 $('#dialP').onclick=function(){nudgeDial(1)};
 $('#resetDial').onclick=function(){resetToCoffee();update()};
@@ -809,7 +1047,7 @@ $('#saveRecipe').onclick=function(){
   var ic=B.method==='iced';
   c.recipe={dripper:B.dripper,temp:r1(B.temp-(ic?2:0)),zp:r1(B.zp+(ic?0.2:0)),ratio:R.ratio,bloomT:R.bloomT,pours:R.steps.length-1};
   c.dose=B.dose;
-  save();update();renderPantry();renderVault();
+  save();update();renderPantry();renderVault();renderAtlas();
   toast('Saved as default recipe for '+c.name);
 };
 $('#editCoffeeBtn').onclick=function(){openCoffeeForm(B.coffeeId)};
@@ -821,16 +1059,13 @@ function polar(i,r){var a=(i/NW)*Math.PI*2;return [CX+Math.sin(a)*r,CY-Math.cos(
 function zeroWheel(){var v={};WHEEL.forEach(function(w){v[w.k]=0});return v}
 function hasWheel(l){if(!l||!l.wheel)return false;for(var k in l.wheel)if(l.wheel[k]>0)return true;return false}
 function wheelSVG(vals,opt){
-  opt=opt||{};
-  var labels=opt.labels!==false;
-  var surf=opt.surface||'var(--bg2)';
+  opt=opt||{};var labels=opt.labels!==false,surf=opt.surface||'var(--bg2)';
   var s='<svg viewBox="'+(labels?'0 0 340 340':'36 36 268 268')+'" xmlns="http://www.w3.org/2000/svg"'+(opt.cls?' class="'+opt.cls+'"':'')+' role="img" aria-label="Tasting wheel">';
   var r,i,p;
   for(r=1;r<=5;r++)s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+(r*RING)+'" style="fill:none;stroke:var(--line);stroke-width:1"/>';
   for(i=0;i<NW;i++){p=polar(i,MAXR);s+='<line x1="'+CX+'" y1="'+CY+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" style="stroke:var(--line);stroke-width:1"/>'}
-  var pts=[];
-  for(i=0;i<NW;i++){var v=vals&&vals[WHEEL[i].k]||0;p=polar(i,v*RING);pts.push(p[0].toFixed(1)+','+p[1].toFixed(1))}
-  var any=false;for(i=0;i<NW;i++)if(vals&&vals[WHEEL[i].k]>0)any=true;
+  var pts=[],any=false;
+  for(i=0;i<NW;i++){var v=vals&&vals[WHEEL[i].k]||0;if(v>0)any=true;p=polar(i,v*RING);pts.push(p[0].toFixed(1)+','+p[1].toFixed(1))}
   if(any){
     s+='<polygon points="'+pts.join(' ')+'" style="fill:var(--s1);fill-opacity:.16;stroke:var(--s1);stroke-width:2;stroke-linejoin:round"/>';
     for(i=0;i<NW;i++){
@@ -854,7 +1089,7 @@ function wheelSVG(vals,opt){
 }
 function createWheel(host,initial,onChange){
   var vals=initial;
-  function draw(){host.innerHTML=wheelSVG(vals,{labels:true})}
+  function drawW(){host.innerHTML=wheelSVG(vals,{labels:true})}
   host.addEventListener('click',function(e){
     var svg=host.querySelector('svg');if(!svg)return;
     var rect=svg.getBoundingClientRect();
@@ -866,11 +1101,11 @@ function createWheel(host,initial,onChange){
     var lvl=clamp(Math.round(dist/RING),1,5);
     var k=WHEEL[i].k;
     vals[k]=(vals[k]===lvl)?0:lvl;
-    draw();
+    drawW();
     if(onChange)onChange(vals);
   });
-  draw();
-  return {get:function(){return vals},set:function(v){vals=zeroWheel();if(v)for(var k in v)if(k in vals)vals[k]=v[k]||0;draw()}};
+  drawW();
+  return {get:function(){return vals},set:function(v){vals=zeroWheel();if(v)for(var k in v)if(k in vals)vals[k]=v[k]||0;drawW()}};
 }
 
 /* ---------- journal form ---------- */
@@ -994,9 +1229,7 @@ function createLogForm(root){
   return api;
 }
 
-function entryHasData(e){
-  return !!(e.name||e.notes||e.tastes||e.rating||hasWheel(e));
-}
+function entryHasData(e){return !!(e.name||e.notes||e.tastes||e.rating||hasWheel(e))}
 
 /* ---------- save / edit / delete journal entries ---------- */
 var eForm=null,editingId='';
@@ -1024,9 +1257,15 @@ function saveEdit(){
   save();closeEdit();renderLogs();renderPantry();renderVault();toast('Entry updated');
 }
 function deleteEntry(id){
-  if(!confirm('Delete this journal entry?'))return;
-  S.log=S.log.filter(function(l){return l.id!==id});
-  save();renderLogs();renderPantry();renderVault();toast('Entry deleted');
+  openForm({
+    title:'Delete journal entry?',
+    fields:[{section:'This journal entry will be permanently removed.'}],
+    saveLabel:'Delete',
+    onSave:function(){
+      S.log=S.log.filter(function(l){return l.id!==id});
+      save();renderLogs();renderPantry();renderVault();toast('Entry deleted');
+    }
+  });
 }
 $('#jSave').onclick=saveJournal;
 $('#jFill').onclick=function(){R&&jForm.prefill();toast('Filled from this brew')};
@@ -1061,19 +1300,6 @@ function topText(vals,n){return topAttrs(vals,n).map(function(x){return x.n+' '+
 function noteHit(note,blob){
   var toks=note.toLowerCase().split(/[^a-z]+/).filter(function(t){return t.length>=4&&STOP.indexOf(t)<0});
   return toks.some(function(t){return new RegExp('\\b'+t.replace(/s$/,'')).test(blob)});
-}
-function spark(vals){
-  var pts=vals.filter(function(v){return v!=null});
-  if(pts.length<2)return '';
-  var W=120,H=30,p=5,n=vals.length,s='<svg viewBox="0 0 '+W+' '+H+'" style="width:120px;height:30px" role="img" aria-label="Rating over time">',path='',pen=false,lastx=0,lasty=0;
-  vals.forEach(function(v,i){
-    if(v==null){pen=false;return}
-    var x=p+(W-2*p)*(n===1?0.5:i/(n-1)),y=p+(H-2*p)*(1-v/5);
-    path+=(pen?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' ';pen=true;lastx=x;lasty=y;
-  });
-  s+='<path d="'+path+'" style="fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/>';
-  s+='<circle cx="'+lastx.toFixed(1)+'" cy="'+lasty.toFixed(1)+'" r="6" style="fill:var(--card)"/><circle cx="'+lastx.toFixed(1)+'" cy="'+lasty.toFixed(1)+'" r="4" style="fill:var(--s1)"/>';
-  return s+'</svg>';
 }
 function sortAsc(a,b){return (a.brewDate+String(a.ts)).localeCompare(b.brewDate+String(b.ts))}
 
@@ -1115,7 +1341,7 @@ function coffeeItem(c){
   var acts=c.status==='active'
     ?'<button class="sm pri" data-a="brew" data-id="'+esc(c.id)+'">Brew</button><button class="sm" data-a="editcoffee" data-id="'+esc(c.id)+'">Edit</button><button class="sm" data-a="finish" data-id="'+esc(c.id)+'">Finished</button>'
     :'<button class="sm pri" data-a="restock" data-id="'+esc(c.id)+'">Restock</button><button class="sm" data-a="editcoffee" data-id="'+esc(c.id)+'">Edit</button>';
-  return '<div class="item"><div class="top"><div><h3>'+esc(c.name)+'</h3><div class="meta">'+meta.join(' &middot; ')+'</div><div class="meta">'+line+'</div>'+(rd?'<div class="meta">'+rd+'</div>':'')+'</div><div class="acts">'+acts+'</div></div>'+tastePanel(c)+'</div>';
+  return '<div class="item"><div class="top"><div><h3>'+esc(c.name)+' <span class="chip reg">'+esc(c.region||'Chikmagalur')+'</span></h3><div class="meta">'+meta.join(' &middot; ')+'</div><div class="meta">'+line+'</div>'+(rd?'<div class="meta">'+rd+'</div>':'')+'</div><div class="acts">'+acts+'</div></div>'+tastePanel(c)+'</div>';
 }
 
 function openPanels(listEl){return $$('details.tp[open]',listEl).map(function(d){var b=$('button[data-id]',d);return b?b.getAttribute('data-id'):''})}
@@ -1125,7 +1351,7 @@ function renderPantry(){
   var el=$('#pList'),keep=openPanels(el);
   var cs=active();
   $('#pCount').textContent='('+cs.length+')';
-  el.innerHTML=cs.length?cs.map(coffeeItem).join(''):'<div class="note">Pantry is empty. Restock from Vault.</div>';
+  el.innerHTML=cs.length?cs.map(coffeeItem).join(''):'<div class="note">Pantry is empty. Restock from Vault or Atlas.</div>';
   reopen(el,keep);
 }
 function renderVault(){
@@ -1135,7 +1361,7 @@ function renderVault(){
   var list=S.coffees.filter(function(c){
     if(f==='active'&&c.status!=='active')return false;
     if(f==='archived'&&c.status!=='archived')return false;
-    return !q||(c.name+' '+c.roaster).toLowerCase().indexOf(q)>=0;
+    return !q||(c.name+' '+c.roaster+' '+(c.region||'')+' '+(c.roasterNotes||[]).join(' ')).toLowerCase().indexOf(q)>=0;
   });
   $('#vCount').textContent='('+list.length+' of '+S.coffees.length+')';
   el.innerHTML=list.map(coffeeItem).join('')||'<div class="note">No matches.</div>';
@@ -1151,21 +1377,233 @@ function listClick(e){
   var c=getCoffee(id);if(!c)return;
   if(a==='brew'){B.coffeeId=c.id;resetToCoffee();fillSelects();if(jForm){jForm.clear()}update();go('brew')}
   else if(a==='finish'){
-    c.status='archived';save();renderPantry();renderVault();fillSelects();update();toast(c.name+' archived');
+    c.status='archived';save();renderPantry();renderVault();renderAtlas();fillSelects();update();toast(c.name+' archived');
   }
   else if(a==='restock'){
-    var d=prompt('Roast date for '+c.name+' (YYYY-MM-DD):',today());
-    if(d===null)return;
-    c.status='active';c.roastDate=(d||'').trim();
-    save();renderPantry();renderVault();fillSelects();update();toast(c.name+' back in pantry');
+    openForm({
+      title:'Restock '+c.name,
+      fields:[{k:'roastDate',label:'Roast date (YYYY-MM-DD)',type:'date',value:today(),full:true}],
+      saveLabel:'Move to Pantry',
+      onSave:function(v){
+        c.status='active';c.roastDate=(v.roastDate||'').trim();
+        save();renderPantry();renderVault();renderAtlas();fillSelects();update();toast(c.name+' back in pantry');
+      }
+    });
   }
 }
 $('#pList').onclick=listClick;
 $('#vList').onclick=listClick;
 $('#lList').onclick=listClick;
+$('#rdList').onclick=listClick;
 $('#vSearch').oninput=renderVault;
 $('#vFilter').onclick=function(e){var b=e.target.closest('button');if(!b)return;$$('#vFilter button').forEach(function(x){x.classList.toggle('on',x===b)});renderVault()};
 $('#addCoffee').onclick=function(){openCoffeeForm(null)};
+$('#addCoffeeTop').onclick=function(){openCoffeeForm(null)};
+$('#addCoffeeVault').onclick=function(){openCoffeeForm(null)};
+$('#addCoffeeAtlas').onclick=function(){openCoffeeForm(null)};
+
+/* ==================== ORIGIN ATLAS (INLINE SVG MAP) ==================== */
+var A={mode:'india',status:'all',cat:'all',selRegion:null,vb:{x:0,y:0,w:600,h:520},drag:null};
+
+function atlasFiltered(){
+  return S.coffees.filter(function(c){
+    if(A.status!=='all'&&c.status!==A.status)return false;
+    if(A.cat!=='all'&&c.cat!==A.cat)return false;
+    return true;
+  });
+}
+
+function setAtlasVB(x,y,w,h){
+  w=clamp(w,160,600);h=w*(520/600);
+  x=clamp(x,-60,600-w+60);y=clamp(y,-60,520-h+60);
+  A.vb={x:x,y:y,w:w,h:h};
+  $('#atlasSvg').setAttribute('viewBox',x.toFixed(1)+' '+y.toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1));
+}
+
+function renderAtlasPills(){
+  var keys=['All Regions'].concat(Object.keys(REGIONS));
+  $('#atlasPills').innerHTML=keys.map(function(k){
+    var isAll=(k==='All Regions');
+    var on=isAll?!A.selRegion:(A.selRegion===k);
+    return '<button data-reg="'+(isAll?'':esc(k))+'" class="'+(on?'on':'')+'">'+esc(k)+'</button>';
+  }).join('');
+}
+
+function renderAtlas(){
+  var list=atlasFiltered();
+  var counts={},actCounts={};
+  list.forEach(function(c){
+    var r=c.region||'Chikmagalur';
+    counts[r]=(counts[r]||0)+1;
+    if(c.status==='active')actCounts[r]=(actCounts[r]||0)+1;
+  });
+  var regTotal=Object.keys(counts).length;
+  $('#atlasStats').textContent='('+list.length+' coffees · '+regTotal+' regions)';
+  renderAtlasPills();
+
+  var svg='';
+  // Coordinate grid lines
+  for(var gx=60;gx<600;gx+=60)svg+='<line x1="'+gx+'" y1="0" x2="'+gx+'" y2="520" stroke="#261d17" stroke-width="0.7" stroke-dasharray="3,4"/>';
+  for(var gy=60;gy<520;gy+=60)svg+='<line x1="0" y1="'+gy+'" x2="600" y2="'+gy+'" stroke="#261d17" stroke-width="0.7" stroke-dasharray="3,4"/>';
+
+  if(A.mode==='india'){
+    // India Main Coastline + Northeast + Sri Lanka
+    svg+='<path d="M225,24 L262,20 L296,38 L318,72 L302,98 L322,122 L362,144 L412,158 L448,158 L462,146 L495,138 L534,148 L548,170 L530,200 L516,242 L496,258 L478,238 L468,208 L444,212 L432,234 L404,242 L388,270 L356,300 L328,328 L306,364 L288,410 L264,454 L244,492 L224,500 L204,464 L184,414 L168,360 L158,310 L148,280 L112,274 L96,252 L112,228 L138,220 L116,192 L132,160 L172,134 L194,104 L198,62 Z" fill="#1e1712" stroke="#534032" stroke-width="1.6" stroke-linejoin="round"/>';
+    svg+='<path d="M278,490 L294,500 L290,516 L274,514 L270,502 Z" fill="#18120e" stroke="#3c2e24" stroke-width="1"/>';
+    // State Boundaries (Karnataka, Kerala, TN, AP, Odisha, NE)
+    svg+='<path d="M168,320 L238,316 L256,374 L242,418 L194,414 L184,398 Z" fill="none" stroke="#3a2d23" stroke-width="1" stroke-dasharray="2,2"/>';
+    svg+='<path d="M238,316 L338,298 L306,364 L256,374 Z" fill="none" stroke="#3a2d23" stroke-width="1" stroke-dasharray="2,2"/>';
+    svg+='<path d="M322,258 L388,270 L356,300 L328,312 Z" fill="none" stroke="#3a2d23" stroke-width="1" stroke-dasharray="2,2"/>';
+    // Western & Eastern Ghats Ridge Contours
+    svg+='<path d="M168,304 Q182,364 212,444" fill="none" stroke="#855b39" stroke-width="6" stroke-linecap="round" opacity="0.32"/>';
+    svg+='<text x="112" y="388" fill="#7c6855" font-size="9.5" letter-spacing="1.2" font-weight="600">WESTERN GHATS</text>';
+    svg+='<path d="M358,280 Q326,332 274,420" fill="none" stroke="#855b39" stroke-width="5" stroke-linecap="round" opacity="0.26"/>';
+    svg+='<text x="348" y="340" fill="#7c6855" font-size="9.5" letter-spacing="1.2" font-weight="600">EASTERN GHATS</text>';
+    svg+='<text x="454" y="130" fill="#7c6855" font-size="9.5" letter-spacing="1.2" font-weight="600">NORTHEAST</text>';
+    // Hyderabad Home Lab Marker
+    svg+='<circle cx="256" cy="312" r="3.5" fill="#6fb3d9"/><text x="263" y="315" fill="#6fb3d9" font-size="9" opacity="0.88">Hyderabad (Home Lab)</text>';
+  } else {
+    // Global View: Americas + Ethiopia + India + Sumatra
+    svg+='<rect x="16" y="108" width="134" height="145" rx="12" fill="#1a1410" stroke="#3a2d23" stroke-dasharray="4,3"/>';
+    svg+='<text x="28" y="126" fill="#7c6855" font-size="9" font-weight="600" letter-spacing="1">AMERICAS / GLOBAL</text>';
+    svg+='<path d="M44,150 L112,144 L124,184 L92,200 L68,222 L52,194 Z" fill="#241c16" stroke="#4d3b2d" stroke-width="1.2"/>';
+    svg+='<path d="M110,204 L188,210 L218,262 L204,312 L176,392 L154,394 L136,322 L104,278 Z" fill="#211914" stroke="#4d3b2d" stroke-width="1.3"/>';
+    svg+='<path d="M224,136 L488,128 L524,200 L468,250 L416,246 L368,274 L334,310 L306,258 L274,214 L224,192 Z" fill="#211914" stroke="#534032" stroke-width="1.4"/>';
+    svg+='<path d="M418,304 L466,344 L458,356 L410,316 Z M476,352 L534,360 L530,370 L472,362 Z" fill="#241c16" stroke="#534032" stroke-width="1.3"/>';
+    svg+='<text x="148" y="348" fill="#7c6855" font-size="9" letter-spacing="1">AFRICA</text>';
+    svg+='<text x="322" y="194" fill="#7c6855" font-size="9" letter-spacing="1">INDIA</text>';
+    svg+='<text x="458" y="388" fill="#7c6855" font-size="9" letter-spacing="1">INDONESIA</text>';
+  }
+
+  // Render Region Pins
+  Object.keys(counts).forEach(function(k){
+    var reg=REGIONS[k]||{name:k,ix:230,iy:350,gx:330,gy:260};
+    var x=A.mode==='india'?reg.ix:reg.gx;
+    var y=A.mode==='india'?reg.iy:reg.gy;
+    if(x==null||y==null)return;
+    var cnt=counts[k],isAct=!!actCounts[k],isSel=A.selRegion===k;
+    var col=isAct?'#7bc47f':'#e0a458';
+    var rad=cnt>=10?16:(cnt>=3?14:12);
+    svg+='<g class="atlas-pin" data-reg="'+esc(k)+'" style="cursor:pointer">';
+    if(isAct)svg+='<circle class="pin-pulse" cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="none" stroke="'+col+'" stroke-width="2"/>';
+    if(isSel)svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(rad+6)+'" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="3,2"/>';
+    svg+='<circle cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="'+col+'" stroke="#14100d" stroke-width="2"/>';
+    svg+='<text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="#14100d" font-size="11" font-weight="800">'+cnt+'</text>';
+    var shortName=k.replace(' (Kodagu)','').replace(' (Attikan)','').replace(' (Odisha)','').replace(' (Kohima)','').replace(' (Lunglei)','').replace(' (Sidama)','').replace(' (Indonesia)','');
+    svg+='<text x="'+x+'" y="'+(y-rad-5)+'" text-anchor="middle" fill="'+(isSel?'#ffffff':'#f3e9dc')+'" font-size="9.5" font-weight="'+(isSel?'700':'500')+'" style="text-shadow:0 1px 3px #000">'+esc(shortName)+'</text>';
+    svg+='</g>';
+  });
+
+  $('#atlasSvg').innerHTML=svg;
+  renderRegionDrawer(list);
+  if($('#breakdownCard').style.display!=='none')renderBreakdown(list);
+}
+
+function focusAtlasRegion(regKey){
+  A.selRegion=regKey||null;
+  if(regKey&&REGIONS[regKey]){
+    var r=REGIONS[regKey];
+    if(r.ix==null&&A.mode==='india'){
+      A.mode='global';
+      $$('#atlasMode button').forEach(function(b){b.classList.toggle('on',b.dataset.v==='global')});
+    }
+    var tx=A.mode==='india'?r.ix:r.gx;
+    var ty=A.mode==='india'?r.iy:r.gy;
+    if(tx!=null&&ty!=null)setAtlasVB(tx-150,ty-130,300,260);
+  } else {
+    setAtlasVB(0,0,600,520);
+  }
+  renderAtlas();
+}
+
+function renderRegionDrawer(list){
+  var filtered=A.selRegion?list.filter(function(c){return (c.region||'Chikmagalur')===A.selRegion}):list;
+  var r=A.selRegion?REGIONS[A.selRegion]:null;
+  $('#rdTitle').textContent=A.selRegion?(A.selRegion+' ('+filtered.length+')'):('All Regions ('+filtered.length+')');
+  $('#rdClear').style.display=A.selRegion?'inline-block':'none';
+  $('#rdTerroir').innerHTML=r
+    ?('<b>'+esc(r.state)+'</b> &middot; Elevation: '+esc(r.elev)+'<br>'+esc(r.terroir))
+    :(A.selRegion?'Custom region coffees':'Tap any glowing marker or region pill above to filter by origin.');
+
+  if(!filtered.length){
+    $('#rdList').innerHTML='<div class="empty">No coffees match your current Atlas filters.</div>';
+    return;
+  }
+  $('#rdList').innerHTML=filtered.map(function(c){
+    var bd=bestDripper(c)||getAutoDripper(c),rz=recZpOf(c,bd);
+    var notes=(c.roasterNotes||[]).map(function(n){return '<span class="chip tag">'+esc(n)+'</span>'}).join('');
+    var acts=c.status==='active'
+      ?'<button class="sm pri" data-a="brew" data-id="'+esc(c.id)+'">Brew Now</button><button class="sm" data-a="editcoffee" data-id="'+esc(c.id)+'">Edit</button>'
+      :'<button class="sm pri" data-a="restock" data-id="'+esc(c.id)+'">Restock</button><button class="sm" data-a="editcoffee" data-id="'+esc(c.id)+'">Edit</button>';
+    return '<div class="item"><div class="top"><div><h3>'+esc(c.name)+' <span class="chip '+(c.status==='active'?'good':'')+'">'+(c.status==='active'?'Active':'Vault')+'</span></h3>'+
+      '<div class="meta">'+esc(c.roaster||'Specialty')+' &middot; '+esc(c.region||'Chikmagalur')+' &middot; '+esc(CAT[c.cat].label)+'</div>'+
+      '<div class="meta">'+esc(allDialsTxt(rz))+' &middot; '+baseOf(c)+'&deg;C &middot; 1:'+ratioOf(c)+(bd?' &middot; '+esc(DRIP[bd].name):'')+'</div>'+
+      (c.proc?'<div class="meta">'+esc(c.proc)+'</div>':'')+
+      (notes?'<div class="chips">'+notes+'</div>':'')+
+      '</div><div class="acts">'+acts+'</div></div></div>';
+  }).join('');
+}
+
+function renderBreakdown(list){
+  var byReg={},byRoast={},byCat={};
+  list.forEach(function(c){
+    var rg=c.region||'Chikmagalur';byReg[rg]=(byReg[rg]||0)+1;
+    var ro=c.roaster||'Unlisted';byRoast[ro]=(byRoast[ro]||0)+1;
+    var ct=CAT[c.cat]?CAT[c.cat].label:c.cat;byCat[ct]=(byCat[ct]||0)+1;
+  });
+  function makeBars(title,obj,lim){
+    var arr=Object.keys(obj).map(function(k){return [k,obj[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,lim||12);
+    var max=arr.length?arr[0][1]:1;
+    return '<div class="secthead" style="margin-top:12px">'+title+'</div>'+arr.map(function(x){
+      var pct=Math.max(6,Math.round(x[1]/max*100));
+      return '<div class="bar-row"><div class="bar-lbl"><span>'+esc(x[0])+'</span><b>'+x[1]+'</b></div><div class="bar-track"><div class="bar-fill" style="width:'+pct+'%"></div></div></div>';
+    }).join('');
+  }
+  $('#breakdownBody').innerHTML=makeBars('By Region',byReg,12)+makeBars('Top Roasters',byRoast,8)+makeBars('Roast Spectrum',byCat,6);
+}
+
+$('#atlasSvg').addEventListener('click',function(e){
+  var pin=e.target.closest('.atlas-pin');if(!pin)return;
+  var r=pin.getAttribute('data-reg');
+  focusAtlasRegion(A.selRegion===r?null:r);
+});
+$('#atlasPills').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-reg]');if(!b)return;
+  focusAtlasRegion(b.getAttribute('data-reg')||null);
+});
+$('#rdClear').onclick=function(){focusAtlasRegion(null)};
+$('#atlasMode').onclick=function(e){
+  var b=e.target.closest('button');if(!b)return;
+  A.mode=b.dataset.v;
+  $$('#atlasMode button').forEach(function(x){x.classList.toggle('on',x===b)});
+  setAtlasVB(0,0,600,520);renderAtlas();
+};
+$('#aZoomIn').onclick=function(){var v=A.vb,nw=v.w*0.78,nh=v.h*0.78;setAtlasVB(v.x+(v.w-nw)/2,v.y+(v.h-nh)/2,nw,nh)};
+$('#aZoomOut').onclick=function(){var v=A.vb,nw=v.w*1.28,nh=v.h*1.28;setAtlasVB(v.x+(v.w-nw)/2,v.y+(v.h-nh)/2,nw,nh)};
+$('#aReset').onclick=function(){focusAtlasRegion(null)};
+$('#toggleBreakdownBtn').onclick=function(){
+  var el=$('#breakdownCard'),show=el.style.display==='none';
+  el.style.display=show?'block':'none';
+  if(show)renderBreakdown(atlasFiltered());
+};
+['#aStatus','#aCat'].forEach(function(sel){
+  $(sel).onchange=function(){A.status=$('#aStatus').value;A.cat=$('#aCat').value;renderAtlas()};
+});
+
+// Pointer pan for SVG map
+(function(){
+  var svgEl=$('#atlasSvg');
+  function pt(ev){return ev.touches?{x:ev.touches[0].clientX,y:ev.touches[0].clientY}:{x:ev.clientX,y:ev.clientY}}
+  function down(ev){if(ev.target.closest('.atlas-pin'))return;var p=pt(ev);A.drag={x:p.x,y:p.y,vx:A.vb.x,vy:A.vb.y}}
+  function move(ev){
+    if(!A.drag)return;
+    var p=pt(ev),rect=svgEl.getBoundingClientRect();
+    setAtlasVB(A.drag.vx-(p.x-A.drag.x)*(A.vb.w/rect.width),A.drag.vy-(p.y-A.drag.y)*(A.vb.h/rect.height),A.vb.w,A.vb.h);
+  }
+  function up(){A.drag=null}
+  svgEl.addEventListener('mousedown',down);window.addEventListener('mousemove',move);window.addEventListener('mouseup',up);
+  svgEl.addEventListener('touchstart',down,{passive:true});svgEl.addEventListener('touchmove',move,{passive:true});svgEl.addEventListener('touchend',up);
+})();
 
 /* ---------- logs: filters & charts ---------- */
 var F={q:'',coffee:'',drip:'',method:'',rating:0,range:'all',from:'',to:'',sort:'new'};
@@ -1268,6 +1706,13 @@ function drawTrend(rows){
   });
   s+='</svg>';
   host.innerHTML='<div class="chartwrap">'+s+'</div>';
+  if(tableOn){
+    var th='<tr><th>Date</th><th>Coffee</th>'+trend.map(function(t){return '<th>'+esc(seriesName(t.k))+'</th>'}).join('')+'</tr>';
+    var tb=rows.map(function(l){
+      return '<tr><td>'+esc(shortDay(l.brewDate))+'</td><td>'+esc(l.name)+'</td>'+trend.map(function(t){var v=valOf(l,t.k);return '<td>'+(v==null?'–':v)+'</td>'}).join('')+'</tr>';
+    }).join('');
+    $('#lTable').innerHTML='<table><thead>'+th+'</thead><tbody>'+tb+'</tbody></table>';
+  }
 }
 
 function entryHTML(l,showDate){
@@ -1322,7 +1767,7 @@ function renderLogs(){
   $('#lList').innerHTML=h;
 }
 
-/* ---------- lab & settings ---------- */
+/* ---------- lab, backup/sync & settings ---------- */
 function renderLab(){
   renderCatEdit();
   $('#dripList').innerHTML=Object.keys(DRIP).map(function(k){
@@ -1335,6 +1780,62 @@ function renderLab(){
 }
 $('#dripList').onclick=function(e){var b=e.target.closest('button[data-a="editdrip"]');if(b)openDripperForm(b.dataset.id)};
 $('#grList').onclick=function(e){var b=e.target.closest('button[data-a="editgr"]');if(b)openGrinderForm(b.dataset.id)};
+
+$('#btnExportJson').onclick=function(){
+  var payload=Object.assign({},S,{exportedAt:new Date().toISOString()});
+  var blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  var url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='coffeelabos-backup-'+today()+'.json';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+  toast('Exported '+S.coffees.length+' coffees & '+S.log.length+' logs');
+};
+$('#btnCopyJson').onclick=function(){
+  var ta=document.createElement('textarea');
+  ta.value=JSON.stringify(S,null,2);
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast('Copied full JSON backup to clipboard')}catch(e){toast('Copy failed')}
+  document.body.removeChild(ta);
+};
+$('#btnImportJson').onclick=function(){$('#importFile').click()};
+$('#importFile').onchange=function(e){
+  var file=e.target.files&&e.target.files[0];if(!file)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    try{
+      var j=JSON.parse(rd.result);
+      // Support either direct {coffees, log} or multi-key localStorage dump
+      var data=j;
+      if(!Array.isArray(data.coffees)){
+        var found=null;
+        Object.keys(j).forEach(function(k){if(j[k]&&Array.isArray(j[k].coffees))found=j[k]});
+        if(found)data=found;
+      }
+      if(!data||!Array.isArray(data.coffees))throw new Error('No coffees array found in JSON');
+      var addedC=0,updatedC=0,addedL=0;
+      data.coffees.forEach(function(c){
+        var ex=getCoffee(c.id);
+        if(!ex){S.coffees.unshift(fillMissing(c));addedC++}
+        else{Object.assign(ex,fillMissing(c));updatedC++}
+      });
+      if(Array.isArray(data.log)){
+        var lMap={};S.log.forEach(function(l){if(l.id)lMap[l.id]=1});
+        data.log.forEach(function(l){
+          var m=migrateLogEntry(l);
+          if(!lMap[m.id]){S.log.unshift(m);addedL++}
+        });
+      }
+      if(data.drippers)S.drippers=Object.assign(S.drippers||{},data.drippers);
+      if(data.cat)S.cat=Object.assign(S.cat||{},data.cat);
+      if(Array.isArray(data.grinders)&&data.grinders.length)S.grinders=data.grinders;
+      applyCustom();save();fillSelects();refreshDripSelects();update();renderPantry();renderVault();renderAtlas();renderLogs();renderLab();
+      toast('Imported: +'+addedC+' new, '+updatedC+' updated, +'+addedL+' logs');
+    }catch(err){
+      toast('Import error: '+err.message);
+    }
+    e.target.value='';
+  };
+  rd.readAsText(file);
+};
 
 /* ---------- form modals ---------- */
 var FM=null;
@@ -1373,7 +1874,7 @@ $('#fmodal').addEventListener('click',function(e){if(e.target===$('#fmodal'))clo
 function numOrNull(s){var n=parseFloat(s);return isNaN(n)?null:n}
 function afterCustom(resetBrew){
   if(resetBrew)resetToCoffee();
-  save();fillSelects();refreshDripSelects();update();renderPantry();renderVault();renderLab();
+  save();fillSelects();refreshDripSelects();update();renderPantry();renderVault();renderAtlas();renderLab();
 }
 function ensureGrinders(){if(!S.grinders)S.grinders=clone(GR);GR=S.grinders}
 
@@ -1381,16 +1882,23 @@ function openCoffeeForm(id){
   var c=id?getCoffee(id):null,isNew=!c;
   var rc=c?(c.recipe||{}):{};
   var catOpts=Object.keys(CAT).map(function(k){return [k,CAT[k].label]});
+  var regKeys=Object.keys(REGIONS);
+  var curReg=c&&c.region?c.region:'Chikmagalur';
+  var isCustomReg=regKeys.indexOf(curReg)<0;
+  var regOpts=regKeys.map(function(k){return [k,k]}).concat([['__custom__','Custom Region...']]);
   var dripOpts=[['','Auto-Detect Recommended']].concat(Object.keys(DRIP).map(function(k){return [k,DRIP[k].name]}));
+
   var fields=[
     {k:'name',label:'Coffee / blend name',full:true,value:c?c.name:''},
     {k:'roaster',label:'Roaster',value:c?c.roaster:''},
-    {k:'roastDate',label:'Roast date',type:'date',value:c?c.roastDate:''},
-    {k:'cat',label:'Roast category',type:'select',options:catOpts,value:c?c.cat:'ml',full:true},
+    {k:'roastDate',label:'Roast date',type:'date',value:c?c.roastDate:today()},
+    {k:'regionSel',label:'Growing Region (Atlas Pin)',type:'select',options:regOpts,value:isCustomReg?'__custom__':curReg},
+    {k:'regionCustom',label:'Custom Region Name (if selected)',value:isCustomReg?curReg:'',placeholder:'e.g., Nilgiris, Tamil Nadu'},
+    {k:'cat',label:'Roast category',type:'select',options:catOpts,value:c?c.cat:'ml'},
     {k:'roastLevel',label:'Roast level',value:c?c.roastLevel:''},
-    {k:'proc',label:'Process',value:c?c.proc:''},
-    {k:'producer',label:'Producer / origin',value:c?c.producer:'',full:true},
-    {k:'varietal',label:'Varietal',value:c?c.varietal:'',full:true},
+    {k:'proc',label:'Process',value:c?c.proc:'',full:true},
+    {k:'producer',label:'Producer / Estate',value:c?c.producer:'',full:true},
+    {k:'varietal',label:'Varietal & Altitude',value:c?c.varietal:'',full:true},
     {k:'roasterNotes',label:'Tasting notes (comma separated)',full:true,value:c?(c.roasterNotes||[]).join(', '):''},
     {k:'note',label:'Technique guidance',type:'textarea',full:true,value:c?c.note:''}
   ];
@@ -1398,7 +1906,7 @@ function openCoffeeForm(id){
   fields=fields.concat([
     {section:'Custom Recipe Overrides (optional)'},
     {k:'dripper',label:'Dripper preference',type:'select',options:dripOpts,value:rc.dripper||'',full:true},
-    {k:'dose',label:'Dose (g)',type:'number',step:'0.5',value:c?c.dose:'',placeholder:'15'},
+    {k:'dose',label:'Dose (g)',type:'number',step:'0.5',value:c?c.dose:15,placeholder:'15'},
     {k:'temp',label:'Water temp (\u00B0C)',type:'number',step:'0.5',value:rc.temp!=null?rc.temp:''},
     {k:'ratio',label:'Ratio (1:x)',type:'number',step:'0.1',value:rc.ratio!=null?rc.ratio:''},
     {k:'zp',label:'Grind (ZP6 reference)',type:'number',step:'0.1',value:rc.zp!=null?rc.zp:''},
@@ -1415,13 +1923,22 @@ function openCoffeeForm(id){
     }});
   }
   openForm({
-    title:isNew?'Add coffee to pantry':'Edit coffee details',
+    title:isNew?'Add coffee & recipe to pantry':'Edit coffee details',
     fields:fields,extra:extra,saveLabel:isNew?'Add to pantry':'Save',
+    hint:function(v){
+      var parts=[];
+      var z=numOrNull(v.zp);
+      if(z!=null)parts.push('Grind preview: <b>'+esc(allDialsTxt(z))+'</b>');
+      var d=numOrNull(v.dose)||15,rat=numOrNull(v.ratio)||(CAT[v.cat]?CAT[v.cat].ratio:15.5);
+      parts.push('Total water: <b>'+Math.round(d*rat)+' g</b> (1:'+rat+')');
+      return parts.join(' &middot; ');
+    },
     onSave:function(v){
       if(!v.name){toast('Enter coffee name');return false}
       var t=c||C('c'+Date.now().toString(36),v.name,'',v.cat,'active',{});
       t.name=v.name;t.roaster=v.roaster;t.roastDate=v.roastDate;t.cat=v.cat;t.roastLevel=v.roastLevel;t.proc=v.proc;
       t.producer=v.producer;t.varietal=v.varietal;t.note=v.note;
+      t.region=(v.regionSel==='__custom__'&&v.regionCustom)?v.regionCustom:(v.regionSel==='__custom__'?'Chikmagalur':v.regionSel);
       t.roasterNotes=v.roasterNotes.split(',').map(function(x){return x.trim()}).filter(Boolean);
       if(v.status)t.status=v.status;
       t.dose=numOrNull(v.dose)||15;
@@ -1431,7 +1948,7 @@ function openCoffeeForm(id){
       if(Object.keys(rn).length)t.recipe=rn;else delete t.recipe;
       if(isNew)S.coffees.unshift(t);
       afterCustom(B.coffeeId===t.id);
-      toast(isNew?'Coffee added to pantry':'Changes saved');
+      toast(isNew?'Coffee added to pantry & Origin Atlas':'Changes saved');
     }
   });
 }
@@ -1515,9 +2032,145 @@ $('#catEdit').addEventListener('change',function(e){
   if(!S.cat)S.cat={};
   S.cat[k]=o;applyCustom();afterCustom(true);toast('Category updated');
 });
-$('#catReset').onclick=function(){
-  delete S.cat;applyCustom();afterCustom(true);toast('Categories reset');
+$('#catReset').onclick=function(){delete S.cat;applyCustom();afterCustom(true);toast('Categories reset')};
+
+/* ==================== BUILT-IN AI LAB CHAT ==================== */
+var aiChatHistory=[];
+function loadGeminiKey(){try{return localStorage.getItem(GEMINI_KEY_STORAGE)||''}catch(e){return ''}}
+$('#aiKeyInput').value=loadGeminiKey();
+$('#aiKeySave').onclick=function(){
+  try{localStorage.setItem(GEMINI_KEY_STORAGE,$('#aiKeyInput').value.trim());toast('Gemini API key saved locally')}catch(e){}
 };
+$('#aiClearBtn').onclick=function(){
+  aiChatHistory=[];
+  $('#aiChatBox').innerHTML='';
+  renderAiWelcome();
+};
+
+function renderAiWelcome(){
+  var box=$('#aiChatBox');
+  if(box.children.length)return;
+  addAiBubble('a','Hey Sai! Your Coffee Lab OS context is live — 11 active pantry beans, 39 total coffees, 3 journal logs, and your Hyderabad gear (1Zpresso ZP6, KINGrinder K7, Timemore C3S, Switch 02, Amber Neo, Orea O1, Origami).\n\nAsk me to dial in your current setup, design a Switch 02 hybrid recipe, or paste raw text from a new coffee bag and I will generate a one-tap save card for your Pantry & Origin Atlas.');
+}
+
+function buildAiSystemPrompt(){
+  var cur=getCoffee(B.coffeeId);
+  var pantrySummary=active().map(function(c){
+    var r=c.recipe||{};
+    return '- '+c.name+' ('+(c.roaster||'Specialty')+', '+(c.region||'Chikmagalur')+', '+c.proc+', roasted '+(c.roastDate||'n/a')+', '+(r.temp||baseOf(c))+'°C, ZP6 '+(r.zp||CAT[c.cat].zp)+')';
+  }).join('\n');
+  var recentLogs=S.log.slice(0,3).map(function(l){
+    return '- '+l.brewDate+': '+l.name+' ('+(l.rating?l.rating+'/5':'unrated')+', '+l.waterTemp+'°C, '+l.dial+'): '+l.notes;
+  }).join('\n');
+
+  return 'You are Sai\'s Specialty Coffee Lab Assistant embedded inside Coffee Lab OS (Hyderabad, India).\n'+
+    'USER GEAR & PREFERENCES:\n'+
+    '- Grinders: 1Zpresso ZP6 (filter reference), KINGrinder K7, Timemore C3S.\n'+
+    '- Drippers: Hario V60 Switch 02 (stock glass cone), Amber V60 NEO, Orea V1 Stainless, Origami 02, Kalita 102-D, Ceramic V60.\n'+
+    '- Kettle: EDT Flow wide-spout kettle (uses reverse-weighing).\n'+
+    '- Flavor preference: Vibrant clarity, bright acidity, sweetness, and clean aromatics over heavy, thick, or muddy body.\n'+
+    'LIVE CURRENT BREW SETUP:\n'+
+    '- Coffee: '+(cur?cur.name:'None')+' ('+(cur?cur.roaster:'')+', '+(cur?cur.proc:'')+', roasted '+(cur?cur.roastDate:'')+')\n'+
+    '- Method: '+B.method+' | Dripper: '+DRIP[B.dripper].name+' | Dose: '+B.dose+'g | Water Temp: '+B.temp+'°C | Grind: '+allDialsTxt(B.zp)+' | Extraction Balance e: '+(R?R.e.toFixed(2):'0')+'\n'+
+    'ACTIVE PANTRY (11+):\n'+pantrySummary+'\n'+
+    'RECENT BREW JOURNAL LOGS:\n'+recentLogs+'\n'+
+    'INSTRUCTIONS:\n'+
+    '- Give direct, decisive, analytical answers with exact numbers (grams, °C, ZP6/K7/C3S clicks, bloom/drawdown times).\n'+
+    '- When the user pastes coffee bag info or asks to add a coffee with a recipe, include a fenced ```json-coffee block with exact valid JSON:\n'+
+    '```json-coffee\n{"name":"...","roaster":"...","region":"Chikmagalur","cat":"nordic|ml|med|md|rob","proc":"...","producer":"...","varietal":"...","roastLevel":"...","roasterNotes":["..."],"note":"...","dose":15,"recipe":{"dripper":"neo|switch02|orea|origami|kalita|ceramic","temp":92,"zp":5.4,"ratio":16.0,"bloomT":45,"pours":3}}\n```';
+}
+
+function addAiBubble(role,text){
+  var box=$('#aiChatBox');
+  var div=document.createElement('div');
+  div.className='msg '+role;
+
+  // Detect ```json-coffee fenced block
+  var match=text.match(/```json-coffee\s*([\s\S]*?)```/i);
+  var cleanText=text.replace(/```json-coffee\s*[\s\S]*?```/gi,'').trim();
+  div.textContent=cleanText||(match?'Here is your parsed coffee & recipe card:':'');
+
+  if(match){
+    try{
+      var parsed=JSON.parse(match[1].trim());
+      var rec=parsed.recipe||{};
+      var card=document.createElement('div');
+      card.className='ai-coffee-card';
+      card.innerHTML='<h4>'+esc(parsed.name||'New Coffee')+'</h4>'+
+        '<p>'+esc(parsed.roaster||'Specialty')+' &middot; '+esc(parsed.region||'Chikmagalur')+' &middot; '+(rec.temp||91)+'&deg;C &middot; '+esc(allDialsTxt(rec.zp||5.4))+'</p>'+
+        '<button type="button" class="sm pri" style="width:100%">+ Add Coffee &amp; Recipe to Pantry &amp; Map</button>';
+      card.querySelector('button').onclick=function(){
+        var btn=this;
+        var nc=C('c'+Date.now().toString(36),parsed.name||'New Coffee',parsed.roaster||'',CAT[parsed.cat]?parsed.cat:'ml','active',{
+          region:parsed.region||'Chikmagalur',proc:parsed.proc||'',producer:parsed.producer||'',varietal:parsed.varietal||'',
+          roastLevel:parsed.roastLevel||'',roasterNotes:Array.isArray(parsed.roasterNotes)?parsed.roasterNotes:[],
+          note:parsed.note||'',dose:parsed.dose||15,roastDate:today()
+        });
+        if(parsed.recipe)nc.recipe=parsed.recipe;
+        S.coffees.unshift(nc);
+        save();fillSelects();update();renderPantry();renderVault();renderAtlas();
+        btn.textContent='\u2713 Added to Pantry & Origin Atlas';
+        btn.disabled=true;
+        toast('Saved '+nc.name+' to Pantry & Atlas!');
+      };
+      div.appendChild(card);
+    }catch(e){}
+  }
+
+  box.appendChild(div);
+  box.scrollTop=box.scrollHeight;
+  return div;
+}
+
+async function callGeminiWithBackoff(url,payload){
+  var delays=[1000,2000,4000];
+  for(var i=0;i<=delays.length;i++){
+    var res=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    if(res.ok)return await res.json();
+    if(res.status===429&&i<delays.length){await new Promise(function(r){setTimeout(r,delays[i])});continue}
+    var txt=await res.text();
+    throw new Error('HTTP '+res.status+': '+txt.slice(0,140));
+  }
+}
+
+async function sendAiPrompt(promptText){
+  promptText=String(promptText||'').trim();
+  if(!promptText)return;
+  $('#aiInput').value='';
+  addAiBubble('u',promptText);
+  aiChatHistory.push({role:'user',parts:[{text:promptText}]});
+
+  var box=$('#aiChatBox');
+  var statusEl=document.createElement('div');
+  statusEl.className='msg sys';
+  statusEl.textContent='Dialing in response...';
+  box.appendChild(statusEl);
+  box.scrollTop=box.scrollHeight;
+  $('#aiSendBtn').disabled=true;
+
+  try{
+    var apiKey=loadGeminiKey()||'';
+    var url='https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key='+encodeURIComponent(apiKey);
+    var payload={
+      contents:aiChatHistory.slice(-12),
+      systemInstruction:{parts:[{text:buildAiSystemPrompt()}]}
+    };
+    var data=await callGeminiWithBackoff(url,payload);
+    statusEl.remove();
+    var reply=data&&data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts&&data.candidates[0].content.parts[0].text;
+    if(!reply)throw new Error('Empty response from Gemini.');
+    aiChatHistory.push({role:'model',parts:[{text:reply}]});
+    addAiBubble('a',reply);
+  }catch(err){
+    statusEl.remove();
+    addAiBubble('a','Could not connect to Gemini ('+err.message+').\n\nIf you are viewing this on GitHub Pages, open "Self-Hosting API Key (GitHub Pages)" below and paste your free Google AI Studio Gemini API key.');
+  }finally{
+    $('#aiSendBtn').disabled=false;
+  }
+}
+
+$('#aiForm').onsubmit=function(e){e.preventDefault();sendAiPrompt($('#aiInput').value)};
+$('#aiPrompts').onclick=function(e){var b=e.target.closest('button[data-p]');if(b)sendAiPrompt(b.getAttribute('data-p'))};
 
 /* ---------- bluetooth scale ---------- */
 var SC={
@@ -1627,7 +2280,7 @@ var SC={
       for(var i=0;i<R.steps.length;i++){if(t>=R.steps[i].t)target=R.steps[i].cum}
       var rate=target>w?7:0;
       w=Math.min(target,w+rate*0.1);
-      if(t>R.end){clearInterval(self.demo);self.demo=null;self.say('Demo completed');return}
+      if(t>R.end){clearInterval(self.demo);self.demo=null;this.say('Demo completed');return}
       self.push(w+(Math.random()-0.5)*0.1);
     },100);
   }
@@ -1646,6 +2299,7 @@ update();
 jForm.prefill();
 draw();
 renderPantry();
+renderAiWelcome();
 window.__coloOK=true;
 })();
 </script>
